@@ -43,47 +43,10 @@ const SignUpScreen = () => {
     localisation: '',
   });
 
-  // États pour la visibilité des mots de passe
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-// Ici, je gere l'ouverture des selecteurs de documents selectionnees et met a jour l'etat declarer
 
-// const handleDocumentPick = async () => {
-//   try {
-//       // Ouvre le sélecteur pour permettre la sélection de plusieurs fichiers (multiples: true)
-//       const results: DocumentPickerResponse[] = await DocumentPicker.pick({
-//           type: [
-//               DocumentPicker.types.images,  // Permet les images (PNG, JPG)
-//               DocumentPicker.types.pdf,     // Permet les PDF
-//               DocumentPicker.types.doc,     // Permet les documents (Word)
-//               // DocumentPicker.types.allFiles, // Utiliser ceci pour tous les types
-//           ],
-//           // Vous pouvez autoriser la sélection de plusieurs documents :
-//           allowMultiSelection: true, 
-//       });
-
-//       // Met à jour l'état avec les nouveaux documents sélectionnés
-//       setDocuments(prevDocs => [...prevDocs, ...results]); 
-      
-//       // Affichage de confirmation
-//       Alert.alert('Succès', `${results.length} document(s) ajouté(s).`);
-
-//   } catch (err) {
-//       if (DocumentPicker.isCancel(err)) {
-//           // L'utilisateur a annulé la sélection
-//           console.log('User cancelled document picker');
-//       } else {
-//           // Une autre erreur s'est produite
-//           console.error('Document Picker Error:', err);
-//           Alert.alert('Erreur', 'Impossible de sélectionner le document.');
-//       }
-//   }
-// };
-
-  /**
-   * Met à jour les données du formulaire
-   */
   const handleInputChange = (field: string, value: string) => {
     setFormData(prev => ({
       ...prev,
@@ -91,11 +54,9 @@ const SignUpScreen = () => {
     }));
   };
 
-  /**
-   * Valide les données du formulaire
-   */
+  
   const validateForm = (): boolean => {
-    // NOTE: Logique de validation conservée telle quelle pour l'efficacité
+    
     if (!formData.nom.trim()) { Alert.alert('Erreur', 'Le nom est requis'); return false; }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!formData.email.trim() || !emailRegex.test(formData.email)) {
