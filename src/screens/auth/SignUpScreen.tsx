@@ -8,28 +8,21 @@ import {
   StyleSheet,
   Image,
   Alert,
-  KeyboardAvoidingView,
   Platform,
 } from 'react-native';
+// @ts-ignore: allow importing .svg without a declaration during development
+import BGPanner from "../../assets/images/Group.svg";
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
-// Assurez-vous que ce chemin est correct
 import { RootStackParamList } from '../../navigation/AppNavigator'; 
 import { Camera, ChevronLeft, Eye, EyeClosed, FilePlus2, MapIcon, MapPin } from 'lucide-react-native';
 
-// Import des icônes supprimé - utilisation d'emojis à la place
-
-// NOTE : J'ai ajouté un type 'any' temporaire à 'ConfirmationScreen' car il n'est pas dans votre RootStackParamList fournie.
 type SignUpScreenNavigationProp = StackNavigationProp<RootStackParamList, 'LoginScreen'> & {
     navigate: (screen: 'LoginScreen' | 'ConfirmationScreen', params?: any) => void;
 };
 
-
 const SignUpScreen = () => {
   const navigation = useNavigation<SignUpScreenNavigationProp>();
-
-  // Ici, je stockes les documents selectionnees
-  // const [documents, setDocuments] = useState<DocumentPickerResponse[]>([]); 
 
   // États pour les champs du formulaire
   const [formData, setFormData] = useState({
@@ -46,7 +39,6 @@ const SignUpScreen = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-
   const handleInputChange = (field: string, value: string) => {
     setFormData(prev => ({
       ...prev,
@@ -54,9 +46,7 @@ const SignUpScreen = () => {
     }));
   };
 
-  
   const validateForm = (): boolean => {
-    
     if (!formData.nom.trim()) { Alert.alert('Erreur', 'Le nom est requis'); return false; }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!formData.email.trim() || !emailRegex.test(formData.email)) {
@@ -74,9 +64,6 @@ const SignUpScreen = () => {
     return true;
   };
 
-  /**
-   * Gère la soumission du formulaire
-   */
   const handleSubmit = () => {
     if (validateForm()) {
       console.log('Données du formulaire:', formData);
@@ -88,7 +75,6 @@ const SignUpScreen = () => {
           {
             text: 'OK',
             onPress: () => {
-              // Naviguer vers la page de confirmation (ou connexion)
               navigation.navigate('ConfirmationScreen' as any);
             },
           },
@@ -97,35 +83,38 @@ const SignUpScreen = () => {
     }
   };
 
-  /**
-   * Navigue vers l'écran de connexion
-   */
   const navigateToLogin = () => {
     navigation.navigate('LoginScreen');
   };
 
   return (
-    <KeyboardAvoidingView 
-      style={styles.container} 
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-    >
+    <View style={styles.container}>
+      {/* === ARRIÈRE-PLAN SVG ABSOLU (couvre tout l'écran) === */}
+      <View style={styles.backgroundWrapper}>
+        <BGPanner
+          width="100%"
+          height="100%"
+          preserveAspectRatio="xMidYMid slice"
+          style={StyleSheet.absoluteFill}
+        />
+      </View>
+
+      {/* === CONTENU PRINCIPAL (scrollable) === */}
       <ScrollView contentContainerStyle={styles.scrollContainer}>
         
-        {/* En-tête avec logo centré et flèche de retour absolue */}
+        {/* En-tête avec logo centré et flèche de retour */}
         <View style={styles.header}>
-            <TouchableOpacity 
-                style={styles.backButton}
-                onPress={() => navigation.goBack()}
-            >
-                <Text style={styles.backButtonText}><ChevronLeft color = "black" size={24} /></Text>
-            </TouchableOpacity>
-            
-            {/* Logo centré */}
-            {/* Assurez-vous que le chemin vers 'logoAuth.png' est correct */}
-            <Image 
-                source={require('../../assets/images/logoAuth.png')} 
-                style={styles.logo} 
-            />
+          <TouchableOpacity 
+            style={styles.backButton}
+            onPress={() => navigation.goBack()}
+          >
+            <ChevronLeft color="black" size={24} />
+          </TouchableOpacity>
+           
+          <Image 
+            source={require('../../assets/images/componentLogo.png')} 
+            style={styles.logo} 
+          />
         </View>
 
         {/* Formulaire */}
@@ -133,7 +122,6 @@ const SignUpScreen = () => {
           
           {/* Nom */}
           <View style={styles.inputGroup}>
-           
             <Text style={styles.label}>Nom</Text>
             <TextInput
               style={styles.input}
@@ -159,9 +147,9 @@ const SignUpScreen = () => {
             />
           </View>
 
-          {/* Telephone */}
+          {/* Téléphone */}
           <View style={styles.inputGroup}>
-            <Text style={styles.label}>Telephone</Text>
+            <Text style={styles.label}>Téléphone</Text>
             <TextInput
               style={styles.input}
               placeholder="+237 xxx xxx xx"
@@ -188,35 +176,34 @@ const SignUpScreen = () => {
                 style={styles.eyeButton}
                 onPress={() => setShowPassword(!showPassword)}
               >
-                <Text style={styles.eyeIcon}>{showPassword ? <Eye color = "#C2621B" size={24}/> : <EyeClosed size={24} color="#C2621B"/>}</Text>
+                {showPassword ? <Eye color="#C2621B" size={24}/> : <EyeClosed size={24} color="#C2621B"/>}
               </TouchableOpacity>
             </View>
           </View>
 
           {/* Confirmer mot de passe */}
           <View style={styles.inputGroup}>
-    <Text style={styles.label}>Confirmer le mot de passe</Text>
-    <View style={styles.passwordContainer}>
-        <TextInput
-            style={styles.passwordInput}
-            placeholder="••••••••"
-            value={formData.confirmerMotDePasse}
-            onChangeText={(value) => handleInputChange('confirmerMotDePasse', value)}
-            secureTextEntry={!showConfirmPassword}  
-            placeholderTextColor="#999"
-        />
-        <TouchableOpacity
-            style={styles.eyeButton}
-            onPress={() => setShowConfirmPassword(!showConfirmPassword)}  
-        >
-            {/* 2. Correction logique et de structure : Utilise showConfirmPassword et retire <Text> */}
-            {showConfirmPassword 
-                ? <Eye size={24} color="#C2621B" /> 
-                : <EyeClosed size={24} color="#C2621B" />
-            }
-        </TouchableOpacity>
-    </View>
-</View>
+            <Text style={styles.label}>Confirmer le mot de passe</Text>
+            <View style={styles.passwordContainer}>
+              <TextInput
+                style={styles.passwordInput}
+                placeholder="••••••••"
+                value={formData.confirmerMotDePasse}
+                onChangeText={(value) => handleInputChange('confirmerMotDePasse', value)}
+                secureTextEntry={!showConfirmPassword}  
+                placeholderTextColor="#999"
+              />
+              <TouchableOpacity
+                style={styles.eyeButton}
+                onPress={() => setShowConfirmPassword(!showConfirmPassword)}  
+              >
+                {showConfirmPassword 
+                  ? <Eye size={24} color="#C2621B" /> 
+                  : <EyeClosed size={24} color="#C2621B" />
+                }
+              </TouchableOpacity>
+            </View>
+          </View>
 
           {/* Caractéristiques de l'exploitation */}
           <View style={styles.inputGroup}>
@@ -230,7 +217,6 @@ const SignUpScreen = () => {
                 keyboardType="numeric"
                 placeholderTextColor="#999"
               />
-              {/* Unité m² */}
               <Text style={styles.unitText}>m²</Text>
             </View>
           </View>
@@ -259,8 +245,7 @@ const SignUpScreen = () => {
                 placeholderTextColor="#999"
               />
               <TouchableOpacity style={styles.locationButton}>
-                {/* Icône de localisation */}
-                <Text style={styles.locationIcon}><MapPin size={24} color={"#ABABAB"}/></Text> 
+                <MapPin size={24} color={"#ABABAB"}/>
               </TouchableOpacity>
             </View>
           </View>
@@ -268,18 +253,9 @@ const SignUpScreen = () => {
           {/* Documents justificatifs */}
           <View style={styles.inputGroup}>
             <Text style={styles.label}>Documents justificatif</Text>
-            <TouchableOpacity style={styles.documentButton} >
-              {/* Icône de document */}
+            <TouchableOpacity style={styles.documentButton}>
               <FilePlus2 size={32} color={"#BDBDBD"}/>
-              {/* Texte "Ajouter des documents" est retiré pour coller au Figma */}
             </TouchableOpacity>
-            {/* Optionnel: Afficher le nombre de fichiers ajoutés
-              {documents.length > 0 && (
-                  <Text style={{ marginTop: 5, color: 'green' }}>
-                      {documents.length} fichier(s) sélectionné(s).
-                  </Text>
-              )} */}
-
           </View>
 
           {/* Mentions légales */}
@@ -292,7 +268,7 @@ const SignUpScreen = () => {
 
           {/* Bouton d'inscription */}
           <TouchableOpacity style={styles.signUpButton} onPress={handleSubmit}>
-            <Text style={styles.signUpButtonText}>Sign Up</Text>
+            <Text style={styles.signUpButtonText}>S'Inscrire</Text>
           </TouchableOpacity>
 
           {/* Séparateur */}
@@ -300,15 +276,11 @@ const SignUpScreen = () => {
 
           {/* Boutons de connexion sociale */}
           <View style={styles.socialButtons}>
-            {/* Google */}
             <TouchableOpacity style={styles.socialButton}>
-                {/* Remplacer 'G' par une icône Image pour un meilleur rendu */}
-                <Text style={styles.socialButtonTextG}><Image source={require('../../assets/images/iconGoogle.png')}/></Text> 
+              <Image source={require('../../assets/images/iconGoogle.png')} style={styles.socialIcon} />
             </TouchableOpacity>
-            {/* Facebook */}
             <TouchableOpacity style={styles.socialButton}>
-                 {/* Remplacer 'f' par une icône Image pour un meilleur rendu */}
-                <Text style={styles.socialButtonTextF}><Image source={require('../../assets/images/iconFacebook.jpg')} /></Text> 
+              <Image source={require('../../assets/images/iconFacebook.jpg')} style={styles.socialIcon} />
             </TouchableOpacity>
           </View>
 
@@ -323,50 +295,50 @@ const SignUpScreen = () => {
           </View>
         </View>
       </ScrollView>
-    </KeyboardAvoidingView>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
-  },
-  scrollContainer: {
-    flexGrow: 1,
-    paddingBottom: 40,
-  },
-  
-  // 1. STYLES DE L'EN-TÊTE CORRIGÉS
-  header: {
-    alignItems: 'center', // Centrer le contenu (le logo)
-    justifyContent: 'center',
-    paddingTop: 50,
-    paddingBottom: 20,
-    backgroundColor: '#ffffff',
-    position: 'relative', 
-    height: 100, // Hauteur fixe pour le header
-    marginTop : 25
-  },
-  backButton: {
-    position: 'absolute', // Positionner la flèche indépendamment
-    top: 55, // Ajustement pour le SafeAreaView
-    left: 20,
-    padding: 10, 
-    zIndex: 10,
-  },
-  backButtonText: {
-    fontSize: 24,
-    color: '#000000', // Noir
-  },
-  logo: {
-    width: 180, // Taille ajustée pour le logo seul
-    height: 60,
-    resizeMode: 'contain',
-    // Retirer les autres styles non pertinents
   },
 
-  // 2. STYLES DU FORMULAIRE CORRIGÉS (SUPPRESSION DES BORDURES)
+  // === ARRIÈRE-PLAN SVG ===
+  backgroundWrapper: {
+  ...StyleSheet.absoluteFill,
+    opacity: 0.8, // Ajuste selon ton design
+  },
+
+  scrollContainer: {
+    flexGrow: 1,
+    paddingBottom: 48,
+  },
+
+  // === EN-TÊTE ===
+  header: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingTop: 50,
+    paddingBottom: 10,
+    position: 'relative',
+    height: 100,
+    marginTop: 25,
+  },
+  backButton: {
+    position: 'absolute',
+    top: 55,
+    left: 20,
+    padding: 10,
+    zIndex: 10,
+  },
+  logo: {
+    width: 180,
+    height: 60,
+    resizeMode: 'contain',
+  },
+
+  // === FORMULAIRE ===
   formContainer: {
     paddingHorizontal: 20,
     paddingTop: 20,
@@ -380,24 +352,20 @@ const styles = StyleSheet.create({
     color: '#333',
     marginBottom: 8,
   },
-  // Style de base pour les TextInput
   input: {
-    borderWidth: 0, // ⬅️ IMPORTANT : Supprimer la bordure
+    borderWidth: 0,
     borderRadius: 8,
     paddingHorizontal: 16,
     paddingVertical: 12,
     fontSize: 16,
-    backgroundColor: '#F7F7F7', // ⬅️ Fond gris clair du Figma
+    backgroundColor: '#F7F7F7',
     color: '#333',
   },
-  
-  // Style du conteneur de mot de passe
   passwordContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: 0, // ⬅️ Supprimer la bordure
     borderRadius: 8,
-    backgroundColor: '#F7F7F7', // ⬅️ Fond gris clair
+    backgroundColor: '#F7F7F7',
   },
   passwordInput: {
     flex: 1,
@@ -410,18 +378,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 12,
   },
-  eyeIcon: {
-    fontSize: 18,
-    color: '#ff6b35', // Couleur d'accentuation (orange)
-  },
 
-  // Conteneur de l'unité (pour "Caractéristiques de l'exploitation")
+  // Unité
   unitInputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: 0,
     borderRadius: 8,
-    backgroundColor: '#F7F7F7', 
+    backgroundColor: '#F7F7F7',
     paddingRight: 16,
   },
   unitInput: {
@@ -430,7 +393,6 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     fontSize: 16,
     color: '#333',
-    backgroundColor: 'transparent',
   },
   unitText: {
     fontSize: 16,
@@ -438,13 +400,12 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 
-  // Style de la localisation
+  // Localisation
   locationContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: 0, // ⬅️ Supprimer la bordure
     borderRadius: 8,
-    backgroundColor: '#F7F7F7', // ⬅️ Fond gris clair
+    backgroundColor: '#F7F7F7',
     paddingRight: 16,
   },
   locationInput: {
@@ -453,32 +414,21 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     fontSize: 16,
     color: '#333',
-    backgroundColor: 'transparent',
   },
   locationButton: {
-    // La zone de clic est le padding du conteneur
-  },
-  locationIcon: {
-    fontSize: 20,
-    color: '#ff6b35',
+    padding: 12,
   },
 
-  // Style du bouton de document
+  // Document
   documentButton: {
-    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center', // Centrer l'icône dans le bloc
-    borderWidth: 0, // ⬅️ Supprimer la bordure
+    justifyContent: 'center',
     borderRadius: 8,
-    paddingVertical: 20, // Plus de padding pour coller au Figma
-    backgroundColor: '#F7F7F7', // ⬅️ Fond gris clair
-  },
-  documentIcon: {
-    fontSize: 30, // Grosse icône comme dans le Figma
-    color: '#666',
+    paddingVertical: 20,
+    backgroundColor: '#F7F7F7',
   },
 
-  // Styles du bas de page
+  // Bas de page
   legalText: {
     fontSize: 14,
     color: '#666',
@@ -487,7 +437,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   linkText: {
-    color: '#ff6b35', // Couleur orange d'accentuation
+    color: '#ff6b35',
     fontWeight: '600',
   },
   signUpButton: {
@@ -508,37 +458,30 @@ const styles = StyleSheet.create({
     fontSize: 16,
     marginBottom: 20,
   },
-  
-  // 3. STYLES DES BOUTONS SOCIAUX CORRIGÉS
+
+  // Boutons sociaux
   socialButtons: {
     flexDirection: 'row',
     justifyContent: 'center',
     marginBottom: 20,
   },
   socialButton: {
-    width: 48, // Taille fixe
+    width: 48,
     height: 48,
-    
-    borderColor: '#e1e5e9',
     justifyContent: 'center',
     alignItems: 'center',
-    marginHorizontal: 10,
+    marginHorizontal: 40,
   },
-  socialButtonTextG: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#DB4437', // Couleur Google
-  },
-  socialButtonTextF: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#4267B2', // Couleur Facebook
+  socialIcon: {
+    width: 24,
+    height: 24,
+    resizeMode: 'contain',
   },
 
   loginLink: {
     alignItems: 'center',
-    marginTop: 10, 
-    marginBottom : 30
+    marginTop: 10,
+    marginBottom: 30,
   },
   loginText: {
     fontSize: 16,
@@ -548,8 +491,6 @@ const styles = StyleSheet.create({
     color: '#ff6b35',
     fontWeight: '600',
   },
-  // Supprimer les styles inutilisés de l'en-tête original
-  // komBText, logoText, logoSubtext, etc.
 });
 
 export default SignUpScreen;

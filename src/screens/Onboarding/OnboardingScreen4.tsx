@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
     },
     header: {
         width: '100%',
-        paddingHorizontal: 20,
+        paddingHorizontal: 0,
         alignItems: 'flex-start', // Aligner le contenu (bouton) à gauche
        
     },

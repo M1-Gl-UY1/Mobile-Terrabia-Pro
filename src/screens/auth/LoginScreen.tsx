@@ -9,10 +9,13 @@ import {
   Alert,
   KeyboardAvoidingView,
   Platform,
+  Image,
 } from 'react-native';
+import {ChevronLeft} from 'lucide-react-native';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../navigation/AppNavigator';
+import BGPanner from "../../assets/images/Group.svg"
 
 type LoginScreenNavigationProp = StackNavigationProp<RootStackParamList, 'LoginScreen'>;
 
@@ -117,24 +120,32 @@ const LoginScreen = () => {
       style={styles.container} 
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
+       <View style={styles.backgroundWrapper}>
+        <BGPanner
+          width="100%"
+          height="100%"
+          preserveAspectRatio="xMidYMid slice"
+          style={StyleSheet.absoluteFill}
+        />
+      </View>
       <ScrollView contentContainerStyle={styles.scrollContainer}>
         {/* En-tête avec logo */}
-        <View style={styles.header}>
+       <View style={styles.header}>
           <TouchableOpacity 
             style={styles.backButton}
             onPress={() => navigation.goBack()}
           >
-            <Text style={styles.backButtonText}>←</Text>
+            <ChevronLeft color="black" size={24} />
           </TouchableOpacity>
-          
-          <View style={styles.logoContainer}>
-            <View style={styles.logoIcon}>
-              <Text style={styles.logoIconText}>🚚</Text>
-            </View>
-            <Text style={styles.logoText}>KOM-B</Text>
-            <Text style={styles.logoSubtext}>TRANSPORTEUR</Text>
-          </View>
+           
+          <Image 
+            source={require('../../assets/images/componentLogo.png')} 
+            style={styles.logo} 
+          />
         </View>
+          
+         
+       
 
         {/* Formulaire */}
         <View style={styles.formContainer}>
@@ -212,7 +223,10 @@ const LoginScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+  },
+    backgroundWrapper: {
+  ...StyleSheet.absoluteFill,
+    opacity: 0.8, // Ajuste selon ton design
   },
   scrollContainer: {
     flexGrow: 1,
@@ -224,7 +238,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 50,
     paddingBottom: 20,
-    backgroundColor: '#f8f9fa',
   },
   backButton: {
     marginRight: 15,
@@ -233,32 +246,7 @@ const styles = StyleSheet.create({
     fontSize: 24,
     color: '#333',
   },
-  logoContainer: {
-    alignItems: 'center',
-    flex: 1,
-  },
-  logoIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: '#ff6b35',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 5,
-  },
-  logoIconText: {
-    fontSize: 20,
-  },
-  logoText: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#ff6b35',
-  },
-  logoSubtext: {
-    fontSize: 12,
-    color: '#333',
-    fontWeight: '600',
-  },
+
   formContainer: {
     paddingHorizontal: 20,
     paddingTop: 40,
@@ -363,6 +351,11 @@ const styles = StyleSheet.create({
   signUpLinkText: {
     color: '#ff6b35',
     fontWeight: '600',
+  },
+   logo: {
+    width: 180,
+    height: 60,
+    resizeMode: 'contain',
   },
 });
 

@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
         resizeMode: 'center',
         position : "relative",
         opacity: 1,
-        paddingHorizontal: 20,
+        paddingHorizontal: 0,
         paddingTop: 30, // Conserver le padding pour l'espace des boutons
     },
     headerButton: {

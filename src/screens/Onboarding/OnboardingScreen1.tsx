@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
         width: '100%',
         flexDirection: 'row',
         justifyContent: 'flex-end', // Aligner le contenu (bouton) à droite
-        paddingHorizontal: 20,
+        paddingHorizontal: 0,
     },
     titleText: {
         fontSize: 20,

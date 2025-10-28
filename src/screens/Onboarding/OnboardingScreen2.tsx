@@ -84,14 +84,15 @@ const styles = StyleSheet.create({
         width: width,
         height: height * 0.5487,
         flex : 0.71,
-        paddingHorizontal: 20, // Ajout de padding horizontal
+        paddingHorizontal: 0, // Ajout de padding horizontal
         paddingTop: 30, // Un peu plus de padding en haut pour les boutons
     },
     header: {
         flexDirection: 'row',
         justifyContent: 'space-between',
-        width: '100%', // Assurer que le header prend toute la largeur
-        marginBottom : 50
+        width: '100%',
+        marginBottom : 50,
+        
     },
     headerButton: {
         padding: 10,
