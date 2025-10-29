@@ -17,6 +17,10 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../navigation/AppNavigator'; 
 import { Camera, ChevronLeft, Eye, EyeClosed, FilePlus2, MapIcon, MapPin } from 'lucide-react-native';
 
+// Importation de la modale de confirmation
+import ConfirmationScreen from './ConfirmationScreen'; 
+// NOTE: Assurez-vous que ConfirmationScreen.js est dans le même répertoire.
+
 type SignUpScreenNavigationProp = StackNavigationProp<RootStackParamList, 'LoginScreen'> & {
     navigate: (screen: 'LoginScreen' | 'ConfirmationScreen', params?: any) => void;
 };
@@ -38,6 +42,7 @@ const SignUpScreen = () => {
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [isModalVisible, setIsModalVisible] = useState(false); // État de la modale
 
   const handleInputChange = (field: string, value: string) => {
     setFormData(prev => ({
@@ -47,19 +52,19 @@ const SignUpScreen = () => {
   };
 
   const validateForm = (): boolean => {
-    if (!formData.nom.trim()) { Alert.alert('Erreur', 'Le nom est requis'); return false; }
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!formData.email.trim() || !emailRegex.test(formData.email)) {
-        Alert.alert('Erreur', 'Veuillez entrer un email valide'); return false; 
-    }
-    if (!formData.telephone.trim()) { Alert.alert('Erreur', 'Le numéro de téléphone est requis'); return false; }
-    if (!formData.motDePasse.trim() || formData.motDePasse.length < 6) {
-        Alert.alert('Erreur', 'Le mot de passe doit contenir au moins 6 caractères'); return false; 
-    }
-    if (formData.motDePasse !== formData.confirmerMotDePasse) { Alert.alert('Erreur', 'Les mots de passe ne correspondent pas'); return false; }
-    if (!formData.caracteristiquesExploitation.trim()) { Alert.alert('Erreur', 'Les caractéristiques de l\'exploitation sont requises'); return false; }
-    if (!formData.productions.trim()) { Alert.alert('Erreur', 'Les productions sont requises'); return false; }
-    if (!formData.localisation.trim()) { Alert.alert('Erreur', 'La localisation est requise'); return false; }
+    // if (!formData.nom.trim()) { Alert.alert('Erreur', 'Le nom est requis'); return false; }
+    // const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    // if (!formData.email.trim() || !emailRegex.test(formData.email)) {
+    //     Alert.alert('Erreur', 'Veuillez entrer un email valide'); return false; 
+    // }
+    // if (!formData.telephone.trim()) { Alert.alert('Erreur', 'Le numéro de téléphone est requis'); return false; }
+    // if (!formData.motDePasse.trim() || formData.motDePasse.length < 6) {
+    //     Alert.alert('Erreur', 'Le mot de passe doit contenir au moins 6 caractères'); return false; 
+    // }
+    // if (formData.motDePasse !== formData.confirmerMotDePasse) { Alert.alert('Erreur', 'Les mots de passe ne correspondent pas'); return false; }
+    // if (!formData.caracteristiquesExploitation.trim()) { Alert.alert('Erreur', 'Les caractéristiques de l\'exploitation sont requises'); return false; }
+    // if (!formData.productions.trim()) { Alert.alert('Erreur', 'Les productions sont requises'); return false; }
+    // if (!formData.localisation.trim()) { Alert.alert('Erreur', 'La localisation est requise'); return false; }
 
     return true;
   };
@@ -67,29 +72,21 @@ const SignUpScreen = () => {
   const handleSubmit = () => {
     if (validateForm()) {
       console.log('Données du formulaire:', formData);
-      
-      Alert.alert(
-        'Inscription réussie!',
-        'Votre candidature a été soumise avec succès. Nous vous recontacterons dans les 72h.',
-        [
-          {
-            text: 'OK',
-            onPress: () => {
-              navigation.navigate('ConfirmationScreen' as any);
-            },
-          },
-        ]
-      );
+      // Afficher la modale après le succès de la validation
+      setIsModalVisible(true);
     }
   };
 
   const navigateToLogin = () => {
+    // 1. Fermer la modale
+    setIsModalVisible(false);
+    // 2. Naviguer vers l'écran de connexion
     navigation.navigate('LoginScreen');
   };
 
   return (
     <View style={styles.container}>
-      {/* === ARRIÈRE-PLAN SVG ABSOLU (couvre tout l'écran) === */}
+      {/* === ARRIÈRE-PLAN SVG ABSOLU === */}
       <View style={styles.backgroundWrapper}>
         <BGPanner
           width="100%"
@@ -110,7 +107,7 @@ const SignUpScreen = () => {
           >
             <ChevronLeft color="black" size={24} />
           </TouchableOpacity>
-           
+            
           <Image 
             source={require('../../assets/images/componentLogo.png')} 
             style={styles.logo} 
@@ -126,7 +123,7 @@ const SignUpScreen = () => {
             <TextInput
               style={styles.input}
               placeholder="Namikaze"
-              value={formData.nom}
+              value={"Namikaze"}
               onChangeText={(value) => handleInputChange('nom', value)}
               autoCapitalize="none"
               placeholderTextColor="#999"
@@ -139,7 +136,7 @@ const SignUpScreen = () => {
             <TextInput
               style={styles.input}
               placeholder="Namikaze@kom-b.com"
-              value={formData.email}
+              value={"kkmk@flk.com"}
               onChangeText={(value) => handleInputChange('email', value)}
               keyboardType="email-address"
               autoCapitalize="none"
@@ -153,7 +150,7 @@ const SignUpScreen = () => {
             <TextInput
               style={styles.input}
               placeholder="+237 xxx xxx xx"
-              value={formData.telephone}
+              value={"2929"}
               onChangeText={(value) => handleInputChange('telephone', value)}
               keyboardType="phone-pad"
               placeholderTextColor="#999"
@@ -167,7 +164,7 @@ const SignUpScreen = () => {
               <TextInput
                 style={styles.passwordInput}
                 placeholder="••••••••"
-                value={formData.motDePasse}
+                value={"111111"}
                 onChangeText={(value) => handleInputChange('motDePasse', value)}
                 secureTextEntry={!showPassword}
                 placeholderTextColor="#999"
@@ -188,7 +185,7 @@ const SignUpScreen = () => {
               <TextInput
                 style={styles.passwordInput}
                 placeholder="••••••••"
-                value={formData.confirmerMotDePasse}
+                value={"111111"}
                 onChangeText={(value) => handleInputChange('confirmerMotDePasse', value)}
                 secureTextEntry={!showConfirmPassword}  
                 placeholderTextColor="#999"
@@ -212,7 +209,7 @@ const SignUpScreen = () => {
               <TextInput
                 style={styles.unitInput}
                 placeholder="100000"
-                value={formData.caracteristiquesExploitation}
+                value={"111111"}
                 onChangeText={(value) => handleInputChange('caracteristiquesExploitation', value)}
                 keyboardType="numeric"
                 placeholderTextColor="#999"
@@ -227,7 +224,7 @@ const SignUpScreen = () => {
             <TextInput
               style={styles.input}
               placeholder="Tomates"
-              value={formData.productions}
+              value={"111111"}
               onChangeText={(value) => handleInputChange('productions', value)}
               placeholderTextColor="#999"
             />
@@ -240,7 +237,7 @@ const SignUpScreen = () => {
               <TextInput
                 style={styles.locationInput}
                 placeholder="Centre, Yaounde"
-                value={formData.localisation}
+               value={"111111"}
                 onChangeText={(value) => handleInputChange('localisation', value)}
                 placeholderTextColor="#999"
               />
@@ -288,13 +285,20 @@ const SignUpScreen = () => {
           <View style={styles.loginLink}>
             <Text style={styles.loginText}>
               Déjà un compte ?{' '}
-              <Text style={styles.loginLinkText} onPress={navigateToLogin}>
+              <Text style={styles.loginLinkText} onPress={() => navigation.navigate('LoginScreen')}>
                 Se connecter
               </Text>
             </Text>
           </View>
         </View>
       </ScrollView>
+
+      {/* === MODALE DE CONFIRMATION (Connectée ici) === */}
+      <ConfirmationScreen 
+        isVisible={isModalVisible}
+        onContinue={navigateToLogin} // Appelle la fonction qui ferme la modale et navigue
+        onClose={() => setIsModalVisible(false)}
+      />
     </View>
   );
 };
@@ -303,18 +307,15 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-
   // === ARRIÈRE-PLAN SVG ===
   backgroundWrapper: {
   ...StyleSheet.absoluteFill,
-    opacity: 0.8, // Ajuste selon ton design
+    opacity: 0.8, 
   },
-
   scrollContainer: {
     flexGrow: 1,
     paddingBottom: 48,
   },
-
   // === EN-TÊTE ===
   header: {
     alignItems: 'center',
@@ -337,7 +338,6 @@ const styles = StyleSheet.create({
     height: 60,
     resizeMode: 'contain',
   },
-
   // === FORMULAIRE ===
   formContainer: {
     paddingHorizontal: 20,
@@ -378,7 +378,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 12,
   },
-
   // Unité
   unitInputContainer: {
     flexDirection: 'row',
@@ -399,7 +398,6 @@ const styles = StyleSheet.create({
     color: '#333',
     fontWeight: '600',
   },
-
   // Localisation
   locationContainer: {
     flexDirection: 'row',
@@ -418,7 +416,6 @@ const styles = StyleSheet.create({
   locationButton: {
     padding: 12,
   },
-
   // Document
   documentButton: {
     alignItems: 'center',
@@ -427,7 +424,6 @@ const styles = StyleSheet.create({
     paddingVertical: 20,
     backgroundColor: '#F7F7F7',
   },
-
   // Bas de page
   legalText: {
     fontSize: 14,
@@ -458,7 +454,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     marginBottom: 20,
   },
-
   // Boutons sociaux
   socialButtons: {
     flexDirection: 'row',
@@ -477,7 +472,6 @@ const styles = StyleSheet.create({
     height: 24,
     resizeMode: 'contain',
   },
-
   loginLink: {
     alignItems: 'center',
     marginTop: 10,

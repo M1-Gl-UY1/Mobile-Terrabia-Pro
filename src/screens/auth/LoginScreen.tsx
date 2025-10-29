@@ -16,6 +16,8 @@ import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../navigation/AppNavigator';
 import BGPanner from "../../assets/images/Group.svg"
+import { Eye, EyeClosed } from 'lucide-react-native';
+
 
 type LoginScreenNavigationProp = StackNavigationProp<RootStackParamList, 'LoginScreen'>;
 
@@ -49,16 +51,16 @@ const LoginScreen = () => {
    */
   const validateForm = (): boolean => {
     // Validation de l'email ou téléphone
-    if (!formData.emailOrPhone.trim()) {
-      Alert.alert('Erreur', 'L\'email ou le numéro de téléphone est requis');
-      return false;
-    }
+    // if (!formData.emailOrPhone.trim()) {
+    //   Alert.alert('Erreur', 'L\'email ou le numéro de téléphone est requis');
+    //   return false;
+    // }
 
-    // Validation du mot de passe
-    if (!formData.password.trim()) {
-      Alert.alert('Erreur', 'Le mot de passe est requis');
-      return false;
-    }
+    // // Validation du mot de passe
+    // if (!formData.password.trim()) {
+    //   Alert.alert('Erreur', 'Le mot de passe est requis');
+    //   return false;
+    // }
 
     return true;
   };
@@ -96,6 +98,10 @@ const LoginScreen = () => {
     navigation.navigate('SignUpScreen');
   };
 
+  const ConfirmationToLogin =()=>{
+    navigation.navigate('ConfirmationLogin')
+  }
+
   /**
    * Gère l'oubli de mot de passe
    */
@@ -130,6 +136,7 @@ const LoginScreen = () => {
       </View>
       <ScrollView contentContainerStyle={styles.scrollContainer}>
         {/* En-tête avec logo */}
+        
        <View style={styles.header}>
           <TouchableOpacity 
             style={styles.backButton}
@@ -150,34 +157,35 @@ const LoginScreen = () => {
         {/* Formulaire */}
         <View style={styles.formContainer}>
           {/* Email ou Téléphone */}
-          <View style={styles.inputGroup}>
-            <Text style={styles.label}>Email ou numéro de téléphone</Text>
-            <TextInput
-              style={styles.input}
-              placeholder="example@example.com"
-              value={formData.emailOrPhone}
-              onChangeText={(value) => handleInputChange('emailOrPhone', value)}
-              keyboardType="email-address"
-              autoCapitalize="none"
-            />
-          </View>
+           <View style={styles.inputGroup}>
+                      <Text style={styles.label}>Email</Text>
+                      <TextInput
+                        style={styles.input}
+                        placeholder="Namikaze@kom-b.com"
+                        
+                        onChangeText={(value) => handleInputChange('email', value)}
+                        keyboardType="email-address"
+                        autoCapitalize="none"
+                        placeholderTextColor="#999"
+                      />
+                    </View>
 
           {/* Mot de passe */}
-          <View style={styles.inputGroup}>
+         <View style={styles.inputGroup}>
             <Text style={styles.label}>Mot de passe</Text>
             <View style={styles.passwordContainer}>
               <TextInput
                 style={styles.passwordInput}
                 placeholder="••••••••"
-                value={formData.password}
-                onChangeText={(value) => handleInputChange('password', value)}
+                onChangeText={(value) => handleInputChange('motDePasse', value)}
                 secureTextEntry={!showPassword}
+                placeholderTextColor="#999"
               />
               <TouchableOpacity
                 style={styles.eyeButton}
                 onPress={() => setShowPassword(!showPassword)}
               >
-                <Text style={styles.eyeIcon}>{showPassword ? '👁️' : '👁️‍🗨️'}</Text>
+                {showPassword ? <Eye color="#C2621B" size={24}/> : <EyeClosed size={24} color="#C2621B"/>}
               </TouchableOpacity>
             </View>
           </View>
@@ -188,7 +196,7 @@ const LoginScreen = () => {
           </TouchableOpacity>
 
           {/* Bouton de connexion */}
-          <TouchableOpacity style={styles.loginButton} onPress={handleLogin}>
+          <TouchableOpacity style={styles.loginButton} onPress={ConfirmationToLogin}>
             <Text style={styles.loginButtonText}>Log In</Text>
           </TouchableOpacity>
 
@@ -197,13 +205,13 @@ const LoginScreen = () => {
 
           {/* Boutons de connexion sociale */}
           <View style={styles.socialButtons}>
-            <TouchableOpacity style={styles.socialButton}>
-              <Text style={styles.socialButtonText}>G</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.socialButton}>
-              <Text style={styles.socialButtonText}>f</Text>
-            </TouchableOpacity>
-          </View>
+                      <TouchableOpacity style={styles.socialButton}>
+                        <Image source={require('../../assets/images/iconGoogle.png')} style={styles.socialIcon} />
+                      </TouchableOpacity>
+                      <TouchableOpacity style={styles.socialButton}>
+                        <Image source={require('../../assets/images/iconFacebook.jpg')} style={styles.socialIcon} />
+                      </TouchableOpacity>
+                    </View>
 
           {/* Lien vers l'inscription */}
           <View style={styles.signUpLink}>
@@ -233,14 +241,21 @@ const styles = StyleSheet.create({
     paddingBottom: 20,
   },
   header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 20,
+     alignItems: 'center',
+    justifyContent: 'center',
     paddingTop: 50,
-    paddingBottom: 20,
+    paddingBottom: 10,
+    position: 'relative',
+    height: 100,
+    marginTop: 25,
+    
   },
   backButton: {
-    marginRight: 15,
+      position: 'absolute',
+    top: 55,
+    left: 20,
+    padding: 10,
+    zIndex: 10,
   },
   backButtonText: {
     fontSize: 24,
@@ -249,7 +264,7 @@ const styles = StyleSheet.create({
 
   formContainer: {
     paddingHorizontal: 20,
-    paddingTop: 40,
+    paddingTop: 70,
   },
   inputGroup: {
     marginBottom: 20,
@@ -357,6 +372,11 @@ const styles = StyleSheet.create({
     height: 60,
     resizeMode: 'contain',
   },
+    socialIcon: {
+    width: 24,
+    height: 24,
+    resizeMode: 'contain',
+  }
 });
 
 export default LoginScreen;

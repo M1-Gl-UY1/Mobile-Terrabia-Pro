@@ -1,240 +1,139 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  StyleSheet,
-  Modal,
-  Dimensions,
+import { 
+  Modal, 
+  View, 
+  Text, 
+  TouchableOpacity, 
+  StyleSheet ,
+  Image,
+  TouchableWithoutFeedback
 } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { RootStackParamList } from '../../navigation/AppNavigator';
 
-type ConfirmationScreenNavigationProp = StackNavigationProp<RootStackParamList, 'ConfirmationScreen'>;
+interface ConfirmationScreenProps {
+  isVisible: boolean;
+  onContinue: () => void;
+  onClose: () => void
+}
 
-const ConfirmationScreen = () => {
-  const navigation = useNavigation<ConfirmationScreenNavigationProp>();
-
-  /**
-   * Navigue vers l'écran de connexion
-   */
-  const navigateToLogin = () => {
-    navigation.navigate('LoginScreen');
-  };
-
-  /**
-   * Retourne à l'écran précédent
-   */
-  const goBack = () => {
-    navigation.goBack();
-  };
-
+/**
+ * Modale de confirmation affichée après la soumission réussie d'un formulaire.
+ * La modale se ferme lors d'un appui sur l'arrière-plan ou via le bouton Android 'Retour'.
+ */
+const ConfirmationScreen = ({ isVisible, onContinue, onClose }: ConfirmationScreenProps) => {
   return (
-    <View style={styles.container}>
-      {/* Contenu principal */}
-      <View style={styles.content}>
-        {/* Icône de succès */}
-        <View style={styles.iconContainer}>
-          <Text style={styles.successIcon}>📄➡️</Text>
-        </View>
-
-        {/* Titre de confirmation */}
-        <Text style={styles.title}>
-          Dépôt de votre candidature effectué avec succès.
-        </Text>
-
-        {/* Message de confirmation */}
-        <Text style={styles.message}>
-          Nous vous reviendrons (72h) pour validation de votre candidature
-        </Text>
-
-        {/* Boutons d'action */}
-        <View style={styles.buttonContainer}>
-          <TouchableOpacity style={styles.primaryButton} onPress={navigateToLogin}>
-            <Text style={styles.primaryButtonText}>Se connecter</Text>
-          </TouchableOpacity>
-          
-          <TouchableOpacity style={styles.secondaryButton} onPress={goBack}>
-            <Text style={styles.secondaryButtonText}>Retour</Text>
-          </TouchableOpacity>
-        </View>
-      </View>
-
-      {/* Modal de confirmation (optionnel) */}
-      <Modal
-        visible={true}
-        transparent={true}
-        animationType="fade"
-      >
+    <Modal
+      visible={isVisible}
+      transparent={true}
+      animationType="fade"
+      statusBarTranslucent={true}
+      // Gère le bouton "Retour" d'Android
+      onRequestClose={onClose} 
+    >
+      {/* 1. Zone cliquable pour fermer la modale (l'overlay) */}
+      <TouchableWithoutFeedback onPress={onClose}>
         <View style={styles.modalOverlay}>
-          <View style={styles.modalContent}>
-            {/* Icône de succès dans la modal */}
-            <View style={styles.modalIconContainer}>
-              <Text style={styles.modalSuccessIcon}>✅</Text>
+          
+          {/* 2. Zone non cliquable pour le contenu (empêche la fermeture si l'utilisateur appuie DANS la boîte) */}
+          <TouchableWithoutFeedback onPress={() => { /* Empêche la propagation du clic */ }}>
+            <View style={styles.modalContent}>
+              
+              {/* Icône de succès (Assurez-vous que l'image est dimensionnée dans les styles ou via la prop 'style' de <Image/>) */}
+              <View style={styles.modalIconContainer}>
+                {/* Remplacez ceci par un composant <Image/> correctement stylisé si l'image modaleSuccess.png est une image réelle. */}
+                <Image 
+                    source={require ("../../assets/images/modalSuccess.png")} 
+                    style={styles.successImage} 
+                /> 
+              </View>
+
+             
+
+              {/* Message */}
+              <Text style={styles.modalMessage}>
+                <Text style={{ fontWeight: 'bold' }}>Dépôt de votre candidature effectué avec succès.</Text> Nous vous reviendrons sous 72h pour la validation de votre candidature.
+              </Text>
+            
+
             </View>
-
-            {/* Titre de la modal */}
-            <Text style={styles.modalTitle}>
-              Candidature soumise avec succès !
-            </Text>
-
-            {/* Message de la modal */}
-            <Text style={styles.modalMessage}>
-              Votre candidature a été reçue et sera traitée dans les plus brefs délais. 
-              Vous recevrez une réponse dans les 72 heures.
-            </Text>
-
-            {/* Boutons de la modal */}
-            <View style={styles.modalButtonContainer}>
-              <TouchableOpacity 
-                style={styles.modalButton} 
-                onPress={() => {
-                  // Fermer la modal et naviguer vers le login
-                  navigateToLogin();
-                }}
-              >
-                <Text style={styles.modalButtonText}>Continuer</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
+          </TouchableWithoutFeedback>
         </View>
-      </Modal>
-    </View>
+      </TouchableWithoutFeedback>
+    </Modal>
   );
 };
 
-const { width, height } = Dimensions.get('window');
-
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#ffffff',
-  },
-  content: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 30,
-  },
-  iconContainer: {
-    width: 120,
-    height: 120,
-    borderRadius: 60,
-    backgroundColor: '#e8f5e8',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 30,
-  },
-  successIcon: {
-    fontSize: 50,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#333',
-    textAlign: 'center',
-    marginBottom: 20,
-    lineHeight: 32,
-  },
-  message: {
-    fontSize: 16,
-    color: '#666',
-    textAlign: 'center',
-    marginBottom: 40,
-    lineHeight: 24,
-  },
-  buttonContainer: {
-    width: '100%',
-    gap: 15,
-  },
-  primaryButton: {
-    backgroundColor: '#ff6b35',
-    borderRadius: 8,
-    paddingVertical: 16,
-    alignItems: 'center',
-  },
-  primaryButtonText: {
-    color: '#ffffff',
-    fontSize: 18,
-    fontWeight: 'bold',
-  },
-  secondaryButton: {
-    backgroundColor: 'transparent',
-    borderRadius: 8,
-    paddingVertical: 16,
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#e1e5e9',
-  },
-  secondaryButtonText: {
-    color: '#666',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  // Styles pour la modal
+  
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.6)', 
   },
+  
+  // Contenu principal de la modale
   modalContent: {
-    backgroundColor: '#ffffff',
-    borderRadius: 20,
-    padding: 30,
-    width: width * 0.85,
-    maxWidth: 400,
+    width: '85%', 
+    backgroundColor: 'white',
+    borderRadius: 12,
+    padding: 20,
     alignItems: 'center',
     shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 5,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 6,
+    elevation: 8,
   },
+
+  // Conteneur de l'icône (pour le centrage)
   modalIconContainer: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: '#e8f5e8',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 20,
+    marginBottom: 15,
   },
-  modalSuccessIcon: {
-    fontSize: 40,
+  
+  // Style de l'image de succès (Ajouté pour s'assurer que l'image est visible)
+  successImage: {
+    width: 60, 
+    height: 60,
+    resizeMode: 'contain',
   },
+
+  // Titre principal
   modalTitle: {
-    fontSize: 20,
+    fontSize: 22,
     fontWeight: 'bold',
     color: '#333',
+    marginBottom: 10,
     textAlign: 'center',
-    marginBottom: 15,
-    lineHeight: 28,
   },
+
+  // Message descriptif
   modalMessage: {
-    fontSize: 14,
+    fontSize: 16,
     color: '#666',
     textAlign: 'center',
     marginBottom: 25,
-    lineHeight: 20,
+    lineHeight: 24,
   },
+
+  // Conteneur des boutons 
   modalButtonContainer: {
     width: '100%',
+    paddingHorizontal: 10,
   },
+
+  // Style du bouton "Continuer"
   modalButton: {
-    backgroundColor: '#ff6b35',
-    borderRadius: 8,
+    backgroundColor: '#007AFF', 
     paddingVertical: 14,
+    borderRadius: 8,
     alignItems: 'center',
   },
+
+  // Texte du bouton
   modalButtonText: {
-    color: '#ffffff',
-    fontSize: 16,
-    fontWeight: 'bold',
+    color: 'white',
+    fontSize: 18,
+    fontWeight: '600',
   },
 });
 

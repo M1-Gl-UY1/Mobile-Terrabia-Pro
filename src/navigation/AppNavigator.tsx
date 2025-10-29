@@ -9,6 +9,7 @@ import OnboardingScreen4 from "../screens/Onboarding/OnboardingScreen4";
 import SignUpScreen from "../screens/auth/SignUpScreen";
 import LoginScreen from "../screens/auth/LoginScreen";
 import ConfirmationScreen from "../screens/auth/ConfirmationScreen";
+import confirmationLogin from "../screens/auth/confirmationLogin";
 
 // Defini les types pour les routes
 
@@ -20,6 +21,7 @@ export type RootStackParamList = {
   SignUpScreen: undefined;
   LoginScreen: undefined;
   ConfirmationScreen: undefined;
+  ConfirmationLogin : undefined;
 };
 
 
@@ -38,6 +40,7 @@ const AppNavigator = ()=>{
                 <Stack.Screen name="SignUpScreen" component={SignUpScreen} />
                 <Stack.Screen name="LoginScreen" component={LoginScreen} />
                 <Stack.Screen name="ConfirmationScreen" component={ConfirmationScreen} />
+                <Stack.Screen name="ConfirmationLogin" component={confirmationLogin} />
                 
 
           </Stack.Navigator>
