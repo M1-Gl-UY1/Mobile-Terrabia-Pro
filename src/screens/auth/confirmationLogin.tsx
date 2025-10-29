@@ -35,9 +35,9 @@ const ConfirmationLogin = ({ navigation }: any) => {
     // Logique de dimensionnement dynamique
     const isSmallScreen = height < 700;
     const logoHeight = height * 0.08;
-    const clockSize = isSmallScreen ? 80 : 100;
+    const clockSize = isSmallScreen ? 80 : 80;
     const titleFontSize = isSmallScreen ? 20 : 24;
-    const inputSize = isSmallScreen ? 50 : 60;
+    const inputSize = isSmallScreen ? 50 : 50;
     const textFontSize = isSmallScreen ? 13 : 15;
 
     const [otp, setOtp] = useState<OtpArray>(['', '', '', '']);
@@ -85,7 +85,7 @@ const ConfirmationLogin = ({ navigation }: any) => {
             Alert.alert("Validation Réussie", "Bienvenue ! Redirection vers la page d'accueil.");
             
             // Simuler la navigation 
-            // navigation.navigate('Dashboard'); 
+             navigation.navigate('HomePage'); 
             
         } else {
             startShake(); // Déclencher l'animation de secousse et l'effacement

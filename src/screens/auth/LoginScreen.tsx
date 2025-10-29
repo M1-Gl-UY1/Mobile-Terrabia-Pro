@@ -162,7 +162,7 @@ const LoginScreen = () => {
                       <TextInput
                         style={styles.input}
                         placeholder="Namikaze@kom-b.com"
-                        
+                        value='OKOK@gmail.com'
                         onChangeText={(value) => handleInputChange('email', value)}
                         keyboardType="email-address"
                         autoCapitalize="none"
@@ -177,6 +177,7 @@ const LoginScreen = () => {
               <TextInput
                 style={styles.passwordInput}
                 placeholder="••••••••"
+                value='12121212'
                 onChangeText={(value) => handleInputChange('motDePasse', value)}
                 secureTextEntry={!showPassword}
                 placeholderTextColor="#999"
