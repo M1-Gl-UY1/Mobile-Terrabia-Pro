@@ -1,7 +1,8 @@
-// IndicatorCard.tsx
+
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Indicator } from '../data/types';
+import { ChevronUp, TrendingDown, TrendingUp } from 'lucide-react-native';
 
 interface IndicatorCardProps {
   indicator: Indicator;
@@ -12,14 +13,14 @@ const IndicatorCard: React.FC<IndicatorCardProps> = ({ indicator, color }) => {
   const { value, change, title } = indicator;
   const isPositive = change >= 0;
   const changeText = isPositive ? `+${change.toFixed(2)}%` : `${change.toFixed(2)}%`;
-  const arrow = isPositive ? '↑' : '↓';
+  const arrow = isPositive ? <TrendingUp  color={"green"}/> : <TrendingDown color={"red"} />;
 
   return (
     <View style={[styles.card, { backgroundColor: color }]}>
       <Text style={styles.title}>{title}</Text>
       <View style={styles.valueRow}>
         <Text style={styles.value}>{value}</Text>
-        <Text style={styles.arrow}>{arrow}</Text>
+        <Text style={styles.arrow}> {arrow}</Text>
       </View>
       <Text style={[styles.change, { color: isPositive ? '#fff' : '#FF4500' }]}>
         {changeText}

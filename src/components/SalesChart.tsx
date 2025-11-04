@@ -82,6 +82,7 @@ const SalesChart: React.FC<SalesChartProps> = ({ salesData }) => {
 const styles = StyleSheet.create({
   card: {
     backgroundColor: 'white',
+    
     borderRadius: 12,
     padding: 16,
     marginBottom: 16,

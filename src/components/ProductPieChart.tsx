@@ -46,7 +46,7 @@ const ProductPieChart: React.FC<ProductPieChartProps> = ({ productData }) => {
           </Svg>
         </View>
 
-        {/* Légende */}
+        {/* Legende */}
         <View style={styles.legend}>
           {productData.map((item, index) => (
             <View key={index} style={styles.legendItem}>

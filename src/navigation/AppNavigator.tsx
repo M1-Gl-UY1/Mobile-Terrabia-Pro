@@ -11,6 +11,7 @@ import LoginScreen from "../screens/auth/LoginScreen";
 import ConfirmationScreen from "../screens/auth/ConfirmationScreen";
 import confirmationLogin from "../screens/auth/confirmationLogin";
 import HomePage from "../screens/HomePage";
+import CommandesPage from "../screens/CommandesPage";
 
 // Defini les types pour les routes
 
@@ -24,6 +25,7 @@ export type RootStackParamList = {
   ConfirmationScreen: undefined;
   ConfirmationLogin : undefined;
   HomePage : undefined;
+  CommandesPage : undefined;
 };
 
 
@@ -44,6 +46,7 @@ const AppNavigator = ()=>{
                 <Stack.Screen name="ConfirmationScreen" component={ConfirmationScreen} />
                 <Stack.Screen name="ConfirmationLogin" component={confirmationLogin} />
                 <Stack.Screen name = "HomePage" component={HomePage} />
+                <Stack.Screen name = "CommandesPage" component={CommandesPage} />
                 
 
           </Stack.Navigator>
