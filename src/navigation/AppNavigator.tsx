@@ -12,20 +12,47 @@ import ConfirmationScreen from "../screens/auth/ConfirmationScreen";
 import confirmationLogin from "../screens/auth/confirmationLogin";
 import HomePage from "../screens/HomePage";
 import CommandesPage from "../screens/CommandesPage";
+import StatisticsPage from "../screens/StatisticsPage";
+import SettingsPage from "../screens/SettingsPage";
+import DetailProductScreen from "../screens/DetailProductScreen";
+
+// Interface pour les paramètres du produit
+export interface ProductParams {
+  id?: number;
+  name: string;
+  imageUrl: string;
+  price?: string;
+  oldPrice?: string;
+  stock?: number;
+  orderCount?: number;
+  orders?: number;
+  interaction?: number;
+  weight?: string;
+  quality?: string;
+  details?: string[];
+  description?: string;
+  seller?: {
+    name: string;
+    producer: string;
+    rating: number;
+  };
+}
 
 // Defini les types pour les routes
-
 export type RootStackParamList = {
-  OnboardingScreen1: undefined; // L'écran Home ne prend aucun paramètre
+  OnboardingScreen1: undefined;
   OnboardingScreen2: undefined;
   OnboardingScreen3: undefined;
   OnboardingScreen4: undefined;
   SignUpScreen: undefined;
   LoginScreen: undefined;
   ConfirmationScreen: undefined;
-  ConfirmationLogin : undefined;
-  HomePage : undefined;
-  CommandesPage : undefined;
+  ConfirmationLogin: undefined;
+  HomePage: undefined;
+  CommandesPage: undefined;
+  StatisticsPage: undefined;
+  SettingsPage: undefined;
+  DetailProduct: { product: ProductParams };
 };
 
 
@@ -46,8 +73,11 @@ const AppNavigator = ()=>{
                 <Stack.Screen name="ConfirmationScreen" component={ConfirmationScreen} />
                 <Stack.Screen name="ConfirmationLogin" component={confirmationLogin} />
                 <Stack.Screen name = "HomePage" component={HomePage} />
-                <Stack.Screen name = "CommandesPage" component={CommandesPage} />
-                
+                <Stack.Screen name="CommandesPage" component={CommandesPage} />
+                <Stack.Screen name="StatisticsPage" component={StatisticsPage} />
+                <Stack.Screen name="SettingsPage" component={SettingsPage} />
+                <Stack.Screen name="DetailProduct" component={DetailProductScreen} />
+
 
           </Stack.Navigator>
     )    
