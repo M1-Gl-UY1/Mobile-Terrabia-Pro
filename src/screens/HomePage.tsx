@@ -17,9 +17,7 @@ import { RootStackParamList, ProductParams } from '../navigation/AppNavigator';
 import TabBar from '../components/TabBar'; 
 import { Search, Bell } from 'lucide-react-native'; // Assurez-vous d'avoir 'lucide-react-native'
 
-// --- 1. TYPAGE ET DONNÉES STATIQUES (MOCK) ---
 
-// Typage des produits compatible avec ProductParams
 interface MockProduct extends ProductParams {
     id: number;
 }
@@ -40,8 +38,7 @@ const MOCK_RECOMMENDED_PRODUCTS: MockProduct[] = [
 ];
 
 
-// Le type de navigation doit pointer vers la page actuelle si elle fait partie de la pile.
-// J'utilise 'HomePage' car c'était votre type initial.
+
 type HomeNavigationProp = StackNavigationProp<RootStackParamList, 'HomePage'>;
 
 const HomeScreen = () => {
@@ -63,7 +60,7 @@ const HomeScreen = () => {
         return () => clearTimeout(timer);
     }, []);
 
-    // Logique de navigation TabBar (Récupérée de votre code initial)
+    
     const handleTabPress = (routeName: string) => {
         switch(routeName) {
             case 'Produits':
@@ -81,15 +78,13 @@ const HomeScreen = () => {
     };
 
     const navigateToSearch = () => {
-        // Assurez-vous que 'Search' est défini dans RootStackParamList
-        // @ts-ignore
         navigation.navigate('Search');
     }
 
     const navigateToNotifications = () => {
-        // Assurez-vous que 'Notifications' est défini dans RootStackParamList
-        // @ts-ignore
-        navigation.navigate('Notifications');
+        // Note: Ajouter 'Notifications' dans RootStackParamList si nécessaire
+        // navigation.navigate('Notifications');
+        console.log('Navigation vers Notifications - à implémenter');
     }
 
     const navigateToDetail = (product: MockProduct) => {

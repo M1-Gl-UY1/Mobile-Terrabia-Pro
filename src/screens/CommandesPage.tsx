@@ -5,23 +5,23 @@ import {
     TouchableOpacity,
     StatusBar,
     ScrollView,
-    Image, // Ajouté pour les images de placeholder
+    Image, 
 } from 'react-native'
 import React, { useState } from 'react'
 import { StackNavigationProp } from '@react-navigation/stack'
-// NOTE: ProductParams doit correspondre aux données réelles de ProductCard
+
 import { RootStackParamList, ProductParams } from '../navigation/AppNavigator' 
 import { useNavigation } from '@react-navigation/native'
-import { ChevronLeft, Plus } from 'lucide-react-native' // Ajout de Plus pour le bouton
+import { ChevronLeft, Plus } from 'lucide-react-native'  
 import ProductCard from '../components/ProductCard' 
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import TabBar from '../components/TabBar'
 
-// --- DÉFINITION DES TYPES ET NAVIGATION ---
+
 
 type CommandesPageNavigationProp = StackNavigationProp<RootStackParamList, 'CommandesPage'>
 
-// Structure d'un produit (simplifiée)
+
 interface ProductData {
     name: string;
     imageUrl: string;
@@ -35,20 +35,20 @@ const CommandesPage = () => {
     const navigation = useNavigation<CommandesPageNavigationProp>()
     const [currentRoute, setCurrentRoute] = useState('Produits')
     const insets = useSafeAreaInsets()
-
-    // --- DONNÉES DE PRODUITS (MOCK) ---
-    // Utilisation de 5 produits pour simuler le scrolling et l'affichage de la liste
+    
+   
     const tomatoData: ProductData[] = [
         { name: "Cageot de tomates", imageUrl: "https://images.unsplash.com/photo-1548074697-3932a394f475?auto=format&fit=crop&w=150&h=100", stock: 230, orders: 2, interaction: 8 }, 
         { name: "Sacs de manioc", imageUrl: "https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&fit=crop&w=150&h=100", stock: 15, orders: 5, interaction: 12 }, 
-        { name: "Paniers d'oignons", imageUrl: "https://images.unsplash.com/photo-1587049352846-4e2c836934c2?auto=format&fit=crop&w=150&h=100", stock: 8, orders: 1, interaction: 3 }, 
+        { name: "Paniers d'oignons", imageUrl: "https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&fit=crop&w=150&h=100", stock: 8, orders: 1, interaction: 3 }, 
         { name: "Pois de Bambara", imageUrl: "https://images.unsplash.com/photo-1627886470876-0f7f329d49f6?auto=format&fit=crop&w=150&h=100", stock: 99, orders: 0, interaction: 25 },
         { name: "Cageot de carottes", imageUrl: "https://images.unsplash.com/photo-1546777926-d98c5d15c898?auto=format&fit=crop&w=150&h=100", stock: 42, orders: 3, interaction: 10 },
     ];
 
+    const CRITICAL_STOCK_THRESHOLD = 10;
     const PRODUCT_COUNT = tomatoData.length;
-
-    // --- FONCTIONS DE NAVIGATION ---
+    const criticalStock = tomatoData.filter(p => p.stock <= CRITICAL_STOCK_THRESHOLD);
+    const regularStock = tomatoData.filter(p => p.stock > CRITICAL_STOCK_THRESHOLD); 
 
     const handleTabPress = (routeName: string) => {
         // Logique de navigation TabBar existante
@@ -80,19 +80,17 @@ const CommandesPage = () => {
             orders: product.orders, // Doublement des commandes dans le mock pour l'exemple
             interaction: product.interaction,
         };
-        // Assurez-vous que 'DetailProduct' est bien défini dans RootStackParamList
+       
         // @ts-ignore
         navigation.navigate('DetailProduct', { product: productParams });
     }
 
     const navigateToAddProduct = () => {
-        // Navigue vers l'écran 'Ajout D'un Article'
-        // Assurez-vous que 'AddProductScreen' est bien défini dans RootStackParamList
         // @ts-ignore
         navigation.navigate('AddProductScreen'); 
     }
 
-    // --- RENDU ---
+    
     
     return (
         <SafeAreaView style={styles.mainContainer}>
@@ -112,15 +110,26 @@ const CommandesPage = () => {
                 style={styles.scrollView}
                 contentContainerStyle={[
                     styles.contentContainer,
-                    // Réduction du padding bottom ici, car nous avons les boutons en bas
+                  
                     { paddingBottom: 100 } 
                 ]}
                 showsVerticalScrollIndicator={false}
             >
-                <Text style={styles.criticalStockTitle}>Stock critique</Text>
-                
-                {/* Affichage dynamique des produits */}
-                {tomatoData.map((product, index) => (
+                <View style = {styles.headerButton}>
+                    
+                     <Text style={styles.criticalStockTitle}>Stock critique</Text>
+                    <TouchableOpacity 
+                        style={styles.addButton}
+                        onPress={navigateToAddProduct}
+                    >
+                        
+                        <Plus size={20} color="#ffffff" style={{marginRight: 8}} />
+                        
+                    </TouchableOpacity>
+                    
+                </View>
+               
+               {criticalStock.map((product, index) => (
                     <ProductCard
                         key={index}
                         name={product.name}
@@ -132,24 +141,31 @@ const CommandesPage = () => {
                     />
                 ))}
 
-                {/* Espace pour simuler d'autres sections sous Stock Critique si nécessaire */}
-                <View style={{height: 16}} /> 
+                <View style = {styles.craieBlanc}>
+
+                </View>
+
+                {regularStock.map((product, index) =>(
+                    <ProductCard
+                        key={index}
+                        name = {product.name}
+                        imageUrl={product.imageUrl}
+                        stock={product.stock}
+                        orders={product.orders} 
+                        interaction={product.interaction}
+                        onPress={() => navigateToProductDetail(product)}
+                    />
+                ))
+
+                }
+
+
+
+              
+               <View style={{height: 16}} /> 
             </ScrollView>
 
-            {/* Conteneur des boutons 'Importer' et 'Ajouter' */}
-            <View style={styles.bottomButtonsContainer}>
-                <TouchableOpacity style={styles.importButton}>
-                    <Text style={styles.importButtonText}>Importer</Text>
-                </TouchableOpacity>
-                <TouchableOpacity 
-                    style={styles.addButton}
-                    onPress={navigateToAddProduct} // Action pour l'ajout
-                >
-                    {/* On peut ajouter une icône pour l'ajout si désiré */}
-                    {/* <Plus size={20} color="#ffffff" style={{marginRight: 8}} /> */}
-                    <Text style={styles.addButtonText}>Ajouter</Text>
-                </TouchableOpacity>
-            </View>
+           
 
             {/* Navigation par onglets (Tab Bar) */}
             <TabBar currentRoute={currentRoute} onTabPress={handleTabPress} />
@@ -224,20 +240,37 @@ const styles = StyleSheet.create({
         fontSize: 16,
         fontWeight: '600',
     },
+    headerButton : {
+        
+        flexDirection : "row",
+        justifyContent : "space-between",
+
+    },
     addButton: {
-        flex: 1,
+        flex: 0.13,
         backgroundColor: '#FF6B35', // Couleur orange pour l'action principale
-        paddingVertical: 14,
+        paddingVertical: 4,
         borderRadius: 8,
         alignItems: 'center',
         justifyContent: 'center',
         flexDirection: 'row',
+        width : 50,
+        alignContent : "center",
+        
+
     },
     addButtonText: {
         color: '#FFFFFF',
         fontSize: 16,
         fontWeight: '600',
+    },
+    craieBlanc:{
+        height : 2,
+        backgroundColor : 'black',
+        borderRadius :20,
+        marginVertical : 10
     }
+   
 })
 
 export default CommandesPage;

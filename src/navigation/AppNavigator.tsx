@@ -15,6 +15,8 @@ import CommandesPage from "../screens/CommandesPage";
 import StatisticsPage from "../screens/StatisticsPage";
 import SettingsPage from "../screens/SettingsPage";
 import DetailProductScreen from "../screens/DetailProductScreen";
+import SearchScreen from "../screens/SearchScreen";
+import EditProfilePage from "../screens/EditProfilePage"
 
 // Interface pour les paramètres du produit
 export interface ProductParams {
@@ -53,6 +55,9 @@ export type RootStackParamList = {
   StatisticsPage: undefined;
   SettingsPage: undefined;
   DetailProduct: { product: ProductParams };
+  Search: undefined;
+ EditProfilePage : undefined;
+
 };
 
 
@@ -77,6 +82,8 @@ const AppNavigator = ()=>{
                 <Stack.Screen name="StatisticsPage" component={StatisticsPage} />
                 <Stack.Screen name="SettingsPage" component={SettingsPage} />
                 <Stack.Screen name="DetailProduct" component={DetailProductScreen} />
+                <Stack.Screen name="Search" component={SearchScreen} />
+                <Stack.Screen name="EditProfilePage" component={EditProfilePage} />
 
 
           </Stack.Navigator>
