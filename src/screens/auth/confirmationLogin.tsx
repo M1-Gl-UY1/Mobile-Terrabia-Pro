@@ -4,14 +4,16 @@ import {
     Image, 
     Text, 
     TextInput, 
-    TouchableOpacity, // Maintenu pour la structure, même si le bouton est retiré
     Alert, 
     useWindowDimensions, 
     Platform,
     Animated,
-    Easing    
+    KeyboardAvoidingView,
+    ScrollView,
+    Keyboard
 } from 'react-native';
 import React, { useState, useRef, useEffect } from 'react';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 // Ces imports d'assets sont conservés mais nécessitent des fichiers SVG/PNG dans votre projet
 import BGPanner from "../../assets/images/Group.svg";
@@ -49,7 +51,11 @@ const ConfirmationLogin = ({ navigation }: any) => {
     ]);
     
     // Référence pour la valeur animée du secouement
-    const shakeAnimation = useRef(new Animated.Value(0)).current; 
+    const shakeAnimation = useRef(new Animated.Value(0)).current;
+    
+    // État pour gérer la visibilité du clavier
+    const [keyboardVisible, setKeyboardVisible] = useState(false);
+    const [keyboardHeight, setKeyboardHeight] = useState(0); 
 
     // Fonction d'animation de secouement
     const startShake = () => {
@@ -121,6 +127,31 @@ const ConfirmationLogin = ({ navigation }: any) => {
         }
     };
 
+    // Gestion du clavier avec l'API Keyboard
+    useEffect(() => {
+        const keyboardDidShowListener = Keyboard.addListener(
+            Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow',
+            (event) => {
+                setKeyboardVisible(true);
+                setKeyboardHeight(event.endCoordinates.height);
+            }
+        );
+        
+        const keyboardDidHideListener = Keyboard.addListener(
+            Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide',
+            () => {
+                setKeyboardVisible(false);
+                setKeyboardHeight(0);
+            }
+        );
+
+        return () => {
+            keyboardDidShowListener.remove();
+            keyboardDidHideListener.remove();
+        };
+    }, []);
+
+
 
     // Définition des styles (utilisés pour la réactivité)
     const styles = StyleSheet.create({
@@ -128,11 +159,23 @@ const ConfirmationLogin = ({ navigation }: any) => {
             flex: 1,
             backgroundColor: '#ffffff',
         },
-        backgroundWrapper: { ...StyleSheet.absoluteFillObject, opacity: 0.8, },
+        backgroundWrapper: { 
+            ...StyleSheet.absoluteFillObject, 
+            opacity: 0.8, 
+        },
+        keyboardAvoidingView: {
+            flex: 1,
+        },
+        scrollView: {
+            flex: 1,
+        },
+        scrollViewContent: {
+            flexGrow: 1,
+            paddingHorizontal: width * 0.05,
+        },
         contentWrapper: {
             flex: 1,
-            paddingHorizontal: width * 0.05,
-            justifyContent: 'space-between', 
+            justifyContent: 'space-between',
         },
         header: {
             alignItems: 'center',
@@ -185,20 +228,21 @@ const ConfirmationLogin = ({ navigation }: any) => {
             color: '#666',
             textAlign: 'center',
             paddingHorizontal: 10,
-            marginBottom: height * 0.1, // Augmenté l'espace pour compenser le bouton retiré
+            marginBottom: isSmallScreen ? 15 : 20,
         },
         footerText: {
             fontSize: textFontSize,
             color: '#666',
             textAlign: 'center',
             lineHeight: textFontSize * 1.5,
-            marginBottom: height * 0.1,
+            marginTop: 'auto',
+            marginBottom: Platform.OS === 'ios' ? 20 : 10,
             paddingHorizontal: width * 0.05,
         },
     });
 
     return (
-        <View style={styles.container}>
+        <SafeAreaView style={styles.container}>
             {/* Arriere plan */}
             <View style={styles.backgroundWrapper}>
                 <BGPanner
@@ -209,74 +253,93 @@ const ConfirmationLogin = ({ navigation }: any) => {
                 />
             </View>
 
-            {/* Corp de la page */}
-            <View style={styles.contentWrapper}>
-                
-                {/* Header (Logo) */}
-                <View style={styles.header}>
-                    <Image 
-                        source={require('../../assets/images/componentLogo.png')} 
-                        style={styles.logo} 
-                    />
-                </View>
+            {/* KeyboardAvoidingView pour gérer le clavier */}
+            <KeyboardAvoidingView
+                style={styles.keyboardAvoidingView}
+                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+                keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
+            >
+                {/* ScrollView pour permettre le défilement */}
+                <ScrollView
+                    style={styles.scrollView}
+                    contentContainerStyle={[
+                        styles.scrollViewContent,
+                        { 
+                            paddingBottom: keyboardVisible 
+                                ? Math.max(keyboardHeight * 0.3, 50) 
+                                : 40 
+                        }
+                    ]}
+                    keyboardShouldPersistTaps="handled"
+                    showsVerticalScrollIndicator={false}
+                    bounces={false}
+                    keyboardDismissMode="on-drag"
+                >
+                    <View style={styles.contentWrapper}>
+                            
+                            {/* Header (Logo) */}
+                            <View style={styles.header}>
+                                <Image 
+                                    source={require('../../assets/images/componentLogo.png')} 
+                                    style={styles.logo} 
+                                />
+                            </View>
 
-                {/* Corps principal centré */}
-                <View style={styles.mainContent}>
-                    
-                    {/* Icône d'horloge */}
-                    <CLOCKPannel
-                        width={clockSize}
-                        height={clockSize}
-                    />
+                            {/* Corps principal centré */}
+                            <View style={styles.mainContent}>
+                                
+                                {/* Icône d'horloge */}
+                                <CLOCKPannel
+                                    width={clockSize}
+                                    height={clockSize}
+                                />
 
-                    {/* Titre */}
-                    <Text style={styles.title}>
-                        En attente de validation (24H)
-                    </Text>
+                                {/* Titre */}
+                                <Text style={styles.title}>
+                                    En attente de validation (24H)
+                                </Text>
 
-                    {/* Champs de saisie du code OTP - Application de l'animation */}
-                    <Animated.View 
-                        style={[
-                            styles.otpContainer, 
-                            { transform: [{ translateX: shakeAnimation }] } 
-                        ]}
-                    >
-                        {otp.map((digit, index) => (
-                            <TextInput
-                                key={index}
-                                ref={(ref: TextInput | null) => {
-                                    if (inputRefs.current[index]) {
-                                        inputRefs.current[index].current = ref;
-                                    }
-                                }}
-                                style={styles.otpInput}
-                                keyboardType="numeric"
-                                maxLength={1}
-                                value={digit}
-                                onChangeText={(text) => handleOtpChange(text, index)}
-                                onKeyPress={({ nativeEvent }) => handleKeyPress({ nativeEvent }, index)}
-                            />
-                        ))}
-                    </Animated.View>
+                                {/* Champs de saisie du code OTP - Application de l'animation */}
+                                <Animated.View 
+                                    style={[
+                                        styles.otpContainer, 
+                                        { transform: [{ translateX: shakeAnimation }] } 
+                                    ]}
+                                >
+                                    {otp.map((digit, index) => (
+                                        <TextInput
+                                            key={index}
+                                            ref={(ref: TextInput | null) => {
+                                                if (inputRefs.current[index]) {
+                                                    inputRefs.current[index].current = ref;
+                                                }
+                                            }}
+                                            style={styles.otpInput}
+                                            keyboardType="numeric"
+                                            maxLength={1}
+                                            value={digit}
+                                            onChangeText={(text) => handleOtpChange(text, index)}
+                                            onKeyPress={({ nativeEvent }) => handleKeyPress({ nativeEvent }, index)}
+                                        />
+                                    ))}
+                                </Animated.View>
 
-                    {/* Message d'instruction */}
-                    <Text style={styles.instructionText}>
-                        S'il vous plaît vérifier votre mail ensuite entrer votre code de validation
-                    </Text>
-                    
-                    {/* L'ancien emplacement du bouton est maintenant vide, 
-                        laissant plus d'espace sous le texte d'instruction */}
-                    <View style={{ height: height * 0.1 }} />
+                                {/* Message d'instruction */}
+                                <Text style={styles.instructionText}>
+                                    S'il vous plaît vérifier votre mail ensuite entrer votre code de validation
+                                </Text>
 
-                </View>
-                
-                {/* Message de bas de page */}
-                <Text style={styles.footerText}>
-                    Plus que quelques instants. Une fois votre compte valider vous serez notifier et pourriez alors profitez pleinement de l'application
-                </Text>
+                            </View>
+                            
+                            {/* Message de bas de page */}
+                            <Text style={styles.footerText}>
+                                Plus que quelques instants. Une fois votre compte valider vous serez notifier et pourriez alors profitez pleinement de l'application
+                            </Text>
 
-            </View>
-        </View>
+                    </View>
+                </ScrollView>
+            </KeyboardAvoidingView>
+        </SafeAreaView>
     );
 };
 
