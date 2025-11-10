@@ -88,7 +88,7 @@ const ConfirmationLogin = ({ navigation }: any) => {
         if (VALID_CODES.includes(code)) {
             // --- CAS 1 : SUCCÈS ---
             console.log('Code valide:', code);
-            Alert.alert("Validation Réussie", "Bienvenue ! Redirection vers la page d'accueil.");
+          //  Alert.alert("Validation Réussie", "Bienvenue ! Redirection vers la page d'accueil.");
             
             // Simuler la navigation 
              navigation.navigate('HomePage'); 

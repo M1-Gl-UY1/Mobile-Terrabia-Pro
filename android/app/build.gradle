@@ -106,6 +106,13 @@ android {
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
     }
+    // Resolve duplicate launcher resources (.png and .webp) during packaging
+    packagingOptions {
+        // If both .png and .webp exist for the same resource name, prefer the first one
+        // Use glob patterns to match all mipmap density folders
+        pickFirst '**/ic_launcher.webp'
+        pickFirst '**/ic_launcher_round.webp'
+    }
 }
 
 dependencies {

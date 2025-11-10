@@ -80,8 +80,7 @@ const StatisticsPage = () => {
       >
         {/* Header */}
         <View style={styles.header}>
-          <Image source={{ uri: user.avatarUrl }} style={styles.avatar} />
-          <Text style={styles.name}>{user.name}</Text>
+          <Text style={styles.name}></Text>
         </View>
 
         {/* Indicators */}

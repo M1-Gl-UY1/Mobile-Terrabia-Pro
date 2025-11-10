@@ -19,11 +19,11 @@ interface UserContextType {
 const UserContext = createContext<UserContextType | undefined>(undefined);
 
 const initialProfile: UserProfile = {
-  firstName: "Angga",
-  lastName: "Risky",
-  email: "anggarisky@bwa.com",
-  phone: "699001122",
-  avatarUrl: "https://via.placeholder.com/100/7F3DFF/FFFFFF?text=AR"
+  firstName: "Mambou",
+  lastName: "Wallace",
+  email: "mambouWallace@kom-b-pro.com",
+  phone: "673444011",
+  avatarUrl: "https://i.imgur.com/B9t50tq.png"
 };
 
 export const UserProvider = ({ children }: { children: ReactNode }) => {

@@ -2,8 +2,9 @@
 import React, { useState } from 'react';
 import {
   StyleSheet, View, TextInput, Text, TouchableOpacity,
-  ScrollView, Image, Alert, SafeAreaView
+  ScrollView, Image, Alert, 
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../navigation/AppNavigator';
@@ -32,8 +33,8 @@ const EditProfilePage = () => {
       phone,
       avatarUrl: avatarUri
     });
-
-    Alert.alert("Succès", "Profil mis à jour !", [
+    {}
+    Alert.alert("Succes", "Profil mis a jour !", [
       { text: "OK", onPress: () => navigation.goBack() }
     ]);
   };
