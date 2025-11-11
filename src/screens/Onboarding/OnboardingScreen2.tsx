@@ -84,8 +84,8 @@ const styles = StyleSheet.create({
         width: width,
         height: height * 0.5487,
         flex : 0.71,
-        paddingHorizontal: 0, // Ajout de padding horizontal
-        paddingTop: 30, // Un peu plus de padding en haut pour les boutons
+        paddingHorizontal: 0,
+        paddingTop: 30, 
     },
     header: {
         flexDirection: 'row',
@@ -96,7 +96,7 @@ const styles = StyleSheet.create({
     },
     headerButton: {
         padding: 10,
-        backgroundColor: 'rgba(0, 0, 0, 0.3)', // Ajout d'un fond pour la lisibilité
+        backgroundColor: 'rgba(0, 0, 0, 0.3)', 
         
        
     },
@@ -121,6 +121,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'space-between',
         width: '100%',
+        
     },
     titleText: {
         fontSize: 24,
@@ -128,13 +129,15 @@ const styles = StyleSheet.create({
         color: '#333',
         textAlign: 'center',
         lineHeight: 35,
+        position : "relative",
+        bottom : 5
     },
     descriptionText: {
         textAlign: 'center',
         fontSize: 16,
         color: '#555',
         lineHeight: 24,
-        marginBottom: 40,
+        marginBottom: 38,
         marginTop : 50
     },
     paginationContainer: {

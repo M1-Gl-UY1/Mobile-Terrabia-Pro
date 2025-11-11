@@ -1,17 +1,31 @@
+import React, { useEffect } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import AppNavigator from './src/navigation/AppNavigator';
 import { UserProvider } from './src/context/UserContext';
+// Splash screen
+import SplashScreen from 'react-native-splash-screen';
+import { MessagesProvider } from './src/context/MessagesContext';
 
 function App() {
+  useEffect(() => {
+    // Hide the native splash screen when the JS app is ready
+    try {
+      SplashScreen.hide();
+    } catch (e) {
+      // If the native module isn't available (during web or tests), ignore
+      // console.warn('SplashScreen.hide() failed', e);
+    }
+  }, []);
 
   return (
-    <UserProvider>
-      <NavigationContainer>
-        <AppNavigator />
-      </NavigationContainer>
-    </UserProvider>
+    <MessagesProvider>
+      <UserProvider>
+        <NavigationContainer>
+          <AppNavigator />
+        </NavigationContainer>
+      </UserProvider>
+    </MessagesProvider>
   );
 }
-
 
 export default App;

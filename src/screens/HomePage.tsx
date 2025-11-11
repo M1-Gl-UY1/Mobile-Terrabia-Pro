@@ -8,6 +8,8 @@ import {
     TouchableOpacity,
     Pressable,
     ActivityIndicator,
+    StatusBar,
+    Platform
 } from 'react-native';
 
 import { useNavigation } from '@react-navigation/native';
@@ -15,8 +17,8 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList, ProductParams } from '../navigation/AppNavigator'; 
 import TabBar from '../components/TabBar'; 
-import { Search, Bell } from 'lucide-react-native'; // Assurez-vous d'avoir 'lucide-react-native'
-
+import { Search, Bell } from 'lucide-react-native';  
+import { useMessages } from '../context/MessagesContext';
 
 interface MockProduct extends ProductParams {
     id: number;
@@ -24,20 +26,66 @@ interface MockProduct extends ProductParams {
 
 // Données statiques pour simuler les offres du jour
 const MOCK_DAILY_OFFERS: MockProduct[] = [
-    { id: 101, name: "Mangues Locales", imageUrl: "https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&fit=crop&w=600&h=400", price: "2 500 F/kg", oldPrice: "3 000 F/kg", orderCount: 50 },
-    { id: 102, name: "Avocats Bio", imageUrl: "https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&fit=crop&w=600&h=400", price: "1 800 F/pièce", oldPrice: "2 000 F/pièce", orderCount: 30 },
-    { id: 103, name: "Ananas Doux", imageUrl: "https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&fit=crop&w=600&h=400", price: "1 000 F/pièce", oldPrice: undefined, orderCount: 75 },
+    { 
+        id: 101, 
+        name: "Mangues Locales", 
+        imageUrl: "https://images.pexels.com/photos/918643/pexels-photo-918643.jpeg?auto=compress&cs=tinysrgb&w=600", 
+        price: "2 500 F/kg", 
+        oldPrice: "3 000 F/kg", 
+        orderCount: 50 
+    },
+    { 
+        id: 102, 
+        name: "Avocats Bio", 
+        imageUrl: "https://images.pexels.com/photos/557659/pexels-photo-557659.jpeg?auto=compress&cs=tinysrgb&w=600", 
+        price: "1 800 F/pièce", 
+        oldPrice: "2 000 F/pièce", 
+        orderCount: 30 
+    },
+    { 
+        id: 103, 
+        name: "Ananas Doux", 
+        imageUrl: "https://images.pexels.com/photos/1071878/pexels-photo-1071878.jpeg?auto=compress&cs=tinysrgb&w=600", 
+        price: "1 000 F/pièce", 
+        oldPrice: undefined, 
+        orderCount: 75 
+    },
 ];
 
-// Données statiques pour simuler les produits recommandés
 const MOCK_RECOMMENDED_PRODUCTS: MockProduct[] = [
-    { id: 201, name: "Choux Frisés", imageUrl: "https://images.unsplash.com/photo-1571575459312-70b925b4105f?auto=format&fit=crop&w=600&h=400", price: "800 F/unité", oldPrice: undefined, orderCount: 120 },
-    { id: 202, name: "Patates Douces", imageUrl: "https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&fit=crop&w=600&h=400", price: "1 200 F/kg", oldPrice: undefined, orderCount: 90 },
-    { id: 203, name: "Citrons Verts", imageUrl: "https://via.placeholder.com/180x120/CDDC39/FFFFFF?text=Citrons", price: "500 F/sachet", oldPrice: undefined, orderCount: 150 },
-    { id: 204, name: "Poivrons Rouges", imageUrl: "https://via.placeholder.com/180x120/F44336/FFFFFF?text=Poivrons", price: "1 500 F/kg", oldPrice: "1 700 F/kg", orderCount: 80 },
+    { 
+        id: 201, 
+        name: "Choux Frisés", 
+        imageUrl: "https://images.pexels.com/photos/209482/pexels-photo-209482.jpeg?auto=compress&cs=tinysrgb&w=600", 
+        price: "800 F/unité", 
+        oldPrice: undefined, 
+        orderCount: 120 
+    },
+    { 
+        id: 202, 
+        name: "Patates Douces", 
+        imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6Yijjh3cMsVWIu3oRPd930E4c-Gfj3jfWmA&s", 
+        price: "1 200 F/kg", 
+        oldPrice: undefined, 
+        orderCount: 90 
+    },
+    { 
+        id: 203, 
+        name: "Citrons Verts", 
+        imageUrl: "https://images.pexels.com/photos/1414122/pexels-photo-1414122.jpeg?auto=compress&cs=tinysrgb&w=600", 
+        price: "500 F/sachet", 
+        oldPrice: undefined, 
+        orderCount: 150 
+    },
+    { 
+        id: 204, 
+        name: "Poivrons Rouges", 
+        imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6xOjxJbh1nNeL7PdxE27v8MpvgbD_wDbNdA&s", 
+        price: "1 500 F/kg", 
+        oldPrice: "1 700 F/kg", 
+        orderCount: 80 
+    },
 ];
-
-
 
 type HomeNavigationProp = StackNavigationProp<RootStackParamList, 'HomePage'>;
 
@@ -45,22 +93,17 @@ const HomeScreen = () => {
     const navigation = useNavigation<HomeNavigationProp>();
     const insets = useSafeAreaInsets();
     
-    // Simuler le temps de chargement des données
     const [loading, setLoading] = useState(true); 
     const [currentRoute, setCurrentRoute] = useState('Accueil');
-    // Simulation des notifications
-    const hasUnreadNotifications = true; 
+    const { messages } = useMessages(); // Récupère les messages
 
-    // Simulation du chargement des données (remplace useEffect complexe)
     useEffect(() => {
-        // Simuler une requête réseau de 1.5 seconde
         const timer = setTimeout(() => {
             setLoading(false);
         }, 1500);
         return () => clearTimeout(timer);
     }, []);
 
-    
     const handleTabPress = (routeName: string) => {
         switch(routeName) {
             case 'Produits':
@@ -81,14 +124,7 @@ const HomeScreen = () => {
         navigation.navigate('Search');
     }
 
-    const navigateToNotifications = () => {
-        // Note: Ajouter 'Notifications' dans RootStackParamList si nécessaire
-        // navigation.navigate('Notifications');
-        console.log('Navigation vers Notifications - à implémenter');
-    }
-
     const navigateToDetail = (product: MockProduct) => {
-        // Conversion vers ProductParams pour la navigation
         const productParams: ProductParams = {
             id: product.id,
             name: product.name,
@@ -100,39 +136,47 @@ const HomeScreen = () => {
         navigation.navigate('DetailProduct', { product: productParams });
     }
     
-    // L'image Hero doit être remplacée par un placeholder puisque nous n'avons pas accès au système de fichiers.
+    useEffect(() => {
+        StatusBar.setBarStyle('dark-content');
+        if (Platform.OS === 'android') {
+            StatusBar.setBackgroundColor('#FFA500');
+        }
+    }, []);
+
     const MOCK_HERO_IMAGE_URL = "https://via.placeholder.com/150x150/FF8C00/FFFFFF?text=Fruits";
 
+    // Compte les messages non lus
+    const unreadCount = messages.filter(m => !m.read).length;
 
     return (
         <SafeAreaView style={styles.container}>
+            <StatusBar 
+                barStyle="dark-content" 
+                backgroundColor="#FFA500" 
+                translucent={false}
+            />
             <ScrollView
                 showsVerticalScrollIndicator={false}
                 contentContainerStyle={[
                     styles.scrollContent,
-                    // Ajustement pour la TabBar
                     { paddingBottom: (insets.bottom || 0) + 80 } 
                 ]}
             >
-                {/* Header avec Barre de recherche et Notification */}
+                {/* Header corrigé */}
                 <View style={styles.header}>
-                    <Pressable
-                        style={styles.searchContainer}
-                        onPress={navigateToSearch}
-                    >
-                        <Search size={20} color="#9CA3AF" />
-                        <Text style={styles.searchPlaceholder}>
-                            Que recherchez-vous aujourd'hui ?
-                        </Text>
+                    <Pressable style={styles.searchContainer} onPress={navigateToSearch}>
+                       
+                            <Search size={20} color="#9CA3AF" />
+                            <Text style={styles.searchPlaceholder}>Rechercher un produit...</Text>
+                        
                     </Pressable>
+
                     <TouchableOpacity
                         style={styles.notificationButton}
-                        onPress={navigateToNotifications}
+                        onPress={() => navigation.navigate('MessagesPage')}
                     >
-                        <View style={{ position: 'relative' }}>
-                            <Bell size={24} color="#9CA3AF" />
-                            {hasUnreadNotifications && <View style={styles.badge} />}
-                        </View>
+                        <Bell size={24} color="#2D3748" />
+                        {unreadCount > 0 && <View style={styles.badge} />}
                     </TouchableOpacity>
                 </View>
 
@@ -147,14 +191,10 @@ const HomeScreen = () => {
                             <View style={styles.paginationDot} />
                         </View>
                     </View>
-                    {/* Image Mock pour le Hero */}
-                    <Image 
-                        source={{ uri: MOCK_HERO_IMAGE_URL }} 
-                        style={{ width: 150, height: 150, position: 'absolute', right: 10, bottom: 0 }} 
-                    />
+                    <Image source={require('../assets/images/lot_fruits.png')} />
                 </View>
 
-                {/* Contenu dynamique simulé */}
+                {/* Contenu */}
                 {loading ? (
                     <View style={styles.loadingContainer}>
                         <ActivityIndicator size="large" color="#F48C06" />
@@ -162,7 +202,6 @@ const HomeScreen = () => {
                     </View>
                 ) : (
                     <>
-                        {/* Section "Offre du jour" */}
                         <View style={styles.section}>
                             <Text style={styles.sectionTitle}>Offre du jour</Text>
                             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.horizontalScroll}>
@@ -185,7 +224,6 @@ const HomeScreen = () => {
                             </ScrollView>
                         </View>
 
-                        {/* Section "Recommandé pour vous" */}
                         <View style={styles.section}>
                             <Text style={styles.sectionTitle}>Recommandé pour vous</Text>
                             <View style={styles.recommendedGrid}>
@@ -214,12 +252,12 @@ const HomeScreen = () => {
                 )}
             </ScrollView>
             
-            {/* TabBar Fixe en bas (Récupérée de votre code initial) */}
             <TabBar currentRoute={currentRoute} onTabPress={handleTabPress} />
         </SafeAreaView>
     );
 };
 
+// === Styles (inchangés) ===
 const styles = StyleSheet.create({
     container: {
         flex: 1,
@@ -271,8 +309,6 @@ const styles = StyleSheet.create({
         paddingVertical: 40,
         minHeight: 300, 
     },
-
-    // Hero Section
     heroSection: {
         height: 220,
         position: 'relative',
@@ -315,8 +351,6 @@ const styles = StyleSheet.create({
         backgroundColor: '#2D3748',
         opacity: 1,
     },
-
-    // Sections
     section: {
         marginTop: 10,
     },
@@ -327,8 +361,6 @@ const styles = StyleSheet.create({
         marginBottom: 16,
         paddingHorizontal: 16,
     },
-
-    // Offre du jour - Horizontal scroll
     horizontalScroll: {
         marginHorizontal: 0, 
         paddingHorizontal: 16,
@@ -371,8 +403,6 @@ const styles = StyleSheet.create({
         textDecorationLine: 'line-through',
         fontWeight: '400',
     },
-
-    // Recommandé pour vous - Grid
     recommendedGrid: {
         flexDirection: 'row',
         flexWrap: 'wrap',
@@ -381,7 +411,7 @@ const styles = StyleSheet.create({
         gap: 12,
     },
     recommendedCard: {
-        width: '48%', // Pour avoir deux cartes par ligne avec un espacement
+        width: '48%',
         backgroundColor: '#FFFFFF',
         borderRadius: 12,
         shadowColor: '#000',
@@ -390,7 +420,7 @@ const styles = StyleSheet.create({
         shadowRadius: 4,
         elevation: 3,
         overflow: 'hidden',
-        marginBottom: 12, // Ajout de marge pour les lignes
+        marginBottom: 12,
     },
     recommendedImage: {
         width: '100%',

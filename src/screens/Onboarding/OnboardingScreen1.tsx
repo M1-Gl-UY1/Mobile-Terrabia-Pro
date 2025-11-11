@@ -91,6 +91,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'flex-end', // Aligner le contenu (bouton) à droite
         paddingHorizontal: 0,
+        
     },
     titleText: {
         fontSize: 20,
@@ -101,8 +102,8 @@ const styles = StyleSheet.create({
     },
     skipButton: {
          padding: 10,
-        backgroundColor: 'rgba(0, 0, 0, 0.3)', // Ajout d'un fond pour la lisibilité
-      
+        backgroundColor: 'rgba(0, 0, 0, 0.3)', 
+        
     },
     skipButtonText: {
         color: 'white',
@@ -117,7 +118,8 @@ const styles = StyleSheet.create({
         marginTop: -98,
         paddingHorizontal: 20,
         alignItems: 'center',
-        padding : 4
+        padding : 4,
+        paddingTop : 0,
     },
     contentWrapper: {
         flex: 0.7,
@@ -127,14 +129,17 @@ const styles = StyleSheet.create({
     },
     titleContainer: {
         alignItems: 'center',
+        position : 'relative',
+        bottom : 10
     },
     welcomeText: {
         fontSize: 22,
         fontWeight: 'bold',
         color: '#333',
-        letterSpacing: 0.31,
+        letterSpacing: 0.21,
         position : "relative",
         right : 20,
+        top : 10
 
     },
     logoContainer: {

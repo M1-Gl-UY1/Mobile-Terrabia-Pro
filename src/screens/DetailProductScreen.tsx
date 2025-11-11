@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, Image, TouchableOpacity, ScrollView, Alert } from 'react-native';
+import { View, Text, StyleSheet, Image, TouchableOpacity, ScrollView, Alert, StatusBar } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ArrowLeft, MoreVertical, Star, Heart, Share2, ShoppingCart } from 'lucide-react-native';
@@ -93,9 +93,17 @@ const DetailProductScreen = () => {
     };
 
     // --- 3. AFFICHAGE (JSX) ---
+ 
+   
 
     return (
+        
         <SafeAreaView style={styles.container}>
+            <StatusBar 
+            barStyle="dark-content" 
+            backgroundColor="#FFA500" 
+            translucent={false} // Optionnel : évite un décalage sur Android
+        />
             {/* Header avec navigation centré */}
             <View style={styles.header}>
                 <TouchableOpacity onPress={() => navigation.goBack()} style={styles.headerButton}>
@@ -229,44 +237,14 @@ const DetailProductScreen = () => {
 
                     {/* Sélection de quantité */}
                     <View style={styles.quantitySection}>
-                        <Text style={styles.quantityLabel}>Quantité :</Text>
-                        <View style={styles.quantityControls}>
-                            <TouchableOpacity
-                                style={styles.quantityButton}
-                                onPress={() => setQuantity(Math.max(1, quantity - 1))}
-                            >
-                                <Text style={styles.quantityButtonText}>-</Text>
-                            </TouchableOpacity>
-                            <Text style={styles.quantityValue}>{quantity}</Text>
-                            <TouchableOpacity
-                                style={styles.quantityButton}
-                                onPress={() => setQuantity(quantity + 1)}
-                            >
-                                <Text style={styles.quantityButtonText}>+</Text>
-                            </TouchableOpacity>
-                        </View>
+                        <Text style={styles.quantityLabel}>Quantité : {normalizedProduct.stock} </Text>
+                        
                     </View>
                 </View>
             </ScrollView>
 
             {/* Boutons d'action (Reste inchangé) */}
-            <View style={styles.buttonContainer}>
-                <TouchableOpacity 
-                    style={styles.addToCartButton} 
-                    onPress={handleAddToCart}
-                >
-                    <Text style={styles.addToCartText}>Ajouter au panier</Text>
-                </TouchableOpacity>
-                <TouchableOpacity 
-                    style={styles.buyNowButton} 
-                    onPress={handleBuyNow}
-                >
-                    <View style={{flexDirection: 'row', alignItems: 'center', gap: 8}}>
-                        <ShoppingCart size={22} color="#FFFF" />
-                        <Text style={styles.buyNowText}>Commander</Text>
-                    </View>
-                </TouchableOpacity>
-            </View>
+            
         </SafeAreaView>
     );
 };

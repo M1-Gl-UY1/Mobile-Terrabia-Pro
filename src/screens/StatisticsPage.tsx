@@ -6,7 +6,9 @@ import {
   ScrollView,
   Image,
   TouchableOpacity,
-  ActivityIndicator
+  ActivityIndicator,
+  StatusBar,
+  Platform
 } from 'react-native';
 
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -20,6 +22,7 @@ import dashboardData from '../data/dashboardData.json';
 import IndicatorCard from '../components/IndicatorCard';
 import SalesChart from '../components/SalesChart';
 import ProductPieChart from '../components/ProductPieChart';
+import { useMessages } from '../context/MessagesContext';
 
 type StatisticsPageNavigationProp = StackNavigationProp<RootStackParamList, 'StatisticsPage'>;
 
@@ -29,6 +32,8 @@ const StatisticsPage = () => {
   const insets = useSafeAreaInsets();
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
+  const { messages } = useMessages();
+
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -66,8 +71,8 @@ const StatisticsPage = () => {
     );
   }
 
-  const { user, indicators, wallet, messagesCount, salesByMonth, salesByProduct } = data;
-
+  const { user, indicators, wallet, salesByMonth, salesByProduct } = data;
+const messagesCount = messages.filter(m => !m.read).length;
   return (
     <SafeAreaView style={styles.mainContainer}>
       <ScrollView
@@ -97,7 +102,10 @@ const StatisticsPage = () => {
         {/* Messages */}
         <View style={styles.messagesRow}>
           <Text style={styles.messagesText}>Messages ({messagesCount})</Text>
-          <TouchableOpacity style={styles.verifyBtn}>
+          <TouchableOpacity 
+          style={styles.verifyBtn}
+          onPress={() => navigation.navigate('MessagesPage')}
+          >
             <Text style={styles.verifyText}>Vérifier</Text>
           </TouchableOpacity>
         </View>

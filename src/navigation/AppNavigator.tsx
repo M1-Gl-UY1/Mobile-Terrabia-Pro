@@ -17,6 +17,15 @@ import SettingsPage from "../screens/SettingsPage";
 import DetailProductScreen from "../screens/DetailProductScreen";
 import SearchScreen from "../screens/SearchScreen";
 import EditProfilePage from "../screens/EditProfilePage"
+import MessagesPage from "../screens/MessagesPage";
+import LanguagePage from "../screens/LanguagePage";
+import PrivacyPage from "../screens/PrivacyPage";
+import ResetPasswordPage from "../screens/ResetPasswordPage";
+import AboutPage from "../screens/AboutPage";
+import GuidePage from "../screens/GuidePage";
+
+
+
 
 // Interface pour les paramètres du produit
 export interface ProductParams {
@@ -57,6 +66,12 @@ export type RootStackParamList = {
   DetailProduct: { product: ProductParams };
   Search: undefined;
  EditProfilePage : undefined;
+ MessagesPage : undefined;
+ ResetPasswordPage : undefined;
+ LanguagePage : undefined;
+ PrivacyPage : undefined;
+ AboutPage : undefined;
+ GuidePage : undefined;
 
 };
 
@@ -84,6 +99,15 @@ const AppNavigator = ()=>{
                 <Stack.Screen name="DetailProduct" component={DetailProductScreen} />
                 <Stack.Screen name="Search" component={SearchScreen} />
                 <Stack.Screen name="EditProfilePage" component={EditProfilePage} />
+                <Stack.Screen name="MessagesPage" component={MessagesPage} />
+                <Stack.Screen name="ResetPasswordPage" component={ResetPasswordPage} />
+                <Stack.Screen name="LanguagePage" component={LanguagePage} />
+                <Stack.Screen name="PrivacyPage" component={PrivacyPage} />
+                <Stack.Screen name="AboutPage" component={AboutPage} />
+                <Stack.Screen name="GuidePage" component={GuidePage} />
+
+
+
 
 
           </Stack.Navigator>
