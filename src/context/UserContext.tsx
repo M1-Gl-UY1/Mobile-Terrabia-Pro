@@ -15,6 +15,9 @@ interface UserContextType {
   updateProfile: (updates: Partial<UserProfile>) => void;
   isDarkMode: boolean;
   toggleDarkMode: () => void;
+  // Authentication
+  isAuthenticated: boolean;
+  login: (email: string, password: string) => Promise<void>;
   language: 'fr' | 'en';
   setLanguage: (lang: 'fr' | 'en') => void;
   logout: () => void;
@@ -35,6 +38,8 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
   const [profile, setProfile] = useState<UserProfile>(initialProfile);
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [language, setLanguageState] = useState<'fr' | 'en'>('fr');
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [authToken, setAuthToken] = useState<string | null>(null);
 
   // === Charger les données au démarrage ===
   useEffect(() => {
@@ -43,11 +48,16 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
         const savedProfile = await AsyncStorage.getItem('userProfile');
         const savedDarkMode = await AsyncStorage.getItem('isDarkMode');
         const savedLang = await AsyncStorage.getItem('language');
+        const savedToken = await AsyncStorage.getItem('authToken');
 
         if (savedProfile) setProfile(JSON.parse(savedProfile));
         if (savedDarkMode) setIsDarkMode(savedDarkMode === 'true');
         if (savedLang && (savedLang === 'fr' || savedLang === 'en')) {
           setLanguageState(savedLang as 'fr' | 'en');
+        }
+        if (savedToken) {
+          setAuthToken(savedToken);
+          setIsAuthenticated(true);
         }
       } catch (error) {
         console.error('Erreur chargement UserContext:', error);
@@ -69,6 +79,14 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
     AsyncStorage.setItem('language', language);
   }, [language]);
 
+  useEffect(() => {
+    if (authToken) {
+      AsyncStorage.setItem('authToken', authToken);
+    } else {
+      AsyncStorage.removeItem('authToken');
+    }
+  }, [authToken]);
+
   // === Fonctions ===
   const updateProfile = (updates: Partial<UserProfile>) => {
     setProfile(prev => ({ ...prev, ...updates }));
@@ -82,12 +100,26 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
     setLanguageState(lang);
   };
 
+  // === Auth functions ===
+  const login = async (email: string, password: string) => {
+    // NOTE: This is a placeholder. Replace with real auth call.
+    // For now we accept any non-empty credentials and store a dummy token.
+    if (!email || !password) throw new Error('Invalid credentials');
+    const token = 'dummy-token-' + Date.now();
+    setAuthToken(token);
+    setIsAuthenticated(true);
+    // Optionally update profile email
+    setProfile(prev => ({ ...prev, email }));
+  };
+
   const logout = async () => {
     try {
-      await AsyncStorage.multiRemove(['userProfile', 'isDarkMode', 'language']);
+      await AsyncStorage.multiRemove(['userProfile', 'isDarkMode', 'language', 'authToken']);
       setProfile(initialProfile);
       setIsDarkMode(false);
       setLanguageState('fr');
+      setAuthToken(null);
+      setIsAuthenticated(false);
     } catch (error) {
       console.error('Erreur logout:', error);
     }
@@ -101,7 +133,10 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
       toggleDarkMode,
       language,
       setLanguage,
-      logout
+      logout,
+      // auth
+      isAuthenticated,
+      login,
     }}>
       {children}
     </UserContext.Provider>

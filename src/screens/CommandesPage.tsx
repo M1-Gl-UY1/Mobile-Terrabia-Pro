@@ -8,40 +8,35 @@ import {
 } from 'react-native'
 import React, { useState } from 'react'
 import { StackNavigationProp } from '@react-navigation/stack'
+import { useFocusEffect } from '@react-navigation/native'
 import { RootStackParamList, ProductParams } from '../navigation/AppNavigator' 
 import { useNavigation } from '@react-navigation/native'
 import { ArrowLeft, ChevronLeft, Plus } from 'lucide-react-native'  
 import ProductCard from '../components/ProductCard' 
 import { SafeAreaView } from 'react-native-safe-area-context'
 import TabBar from '../components/TabBar'
+import { useProducts } from '../context/ProductsContext'
 
 type CommandesPageNavigationProp = StackNavigationProp<RootStackParamList, 'CommandesPage'>
 
-interface ProductData {
-    name: string;
-    imageUrl: string;
-    stock: number;
-    orders: number;
-    interaction: number;
-    price: number;
-}
+const CRITICAL_STOCK_THRESHOLD = 10;
 
 const CommandesPage = () => {
     const navigation = useNavigation<CommandesPageNavigationProp>()
+    const { products } = useProducts()
     const [currentRoute, setCurrentRoute] = useState('Produits')
-    
-    const tomatoData: ProductData[] = [
-        { name: "Cageot de tomates", imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfkG7Xfcf5pB_u2FZwF-POEL5hdk28U0ZJ1A&s", stock: 230, orders: 2, interaction: 8 , price :20}, 
-        { name: "Sacs de manioc", imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS30G9Eilj31VNejB3zQ5uZIcig4w1EO66Aew&s", stock: 15, orders: 5, interaction: 12, price :20 }, 
-        { name: "Paniers d'oignons", imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbCD_XHeF4boos-3GHTCKMaVepKddoqYbJQg&s", stock: 8, orders: 1, interaction: 3 , price :20}, 
-        { name: "Pois de Bambara", imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpjpR0vf4o7V1xhBilG_Z97U5Gz2-T8eYcLg&s", stock: 99, orders: 0, interaction: 25, price :20 },
-        { name: "Cageot de carottes", imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQq3V5i-CGgnkTwkkbWiHMRJh5EEUNvUgxiew&s", stock: 42, orders: 3, interaction: 10, price :20 },
-    ];
 
-    const CRITICAL_STOCK_THRESHOLD = 10;
-    const PRODUCT_COUNT = tomatoData.length;
-    const criticalStock = tomatoData.filter(p => p.stock <= CRITICAL_STOCK_THRESHOLD);
-    const regularStock = tomatoData.filter(p => p.stock > CRITICAL_STOCK_THRESHOLD); 
+    // Mettre à jour quand on revient sur l'écran
+    useFocusEffect(
+        React.useCallback(() => {
+            // Les produits seront mis à jour automatiquement via le hook
+            return () => {};
+        }, []),
+    )
+
+    const criticalStock = products.filter(p => (p.stock ?? 0) <= CRITICAL_STOCK_THRESHOLD);
+    const regularStock = products.filter(p => (p.stock ?? 0) > CRITICAL_STOCK_THRESHOLD);
+    const PRODUCT_COUNT = products.length; 
 
     const handleTabPress = (routeName: string) => {
         switch(routeName) {
@@ -59,18 +54,8 @@ const CommandesPage = () => {
         }
     }
 
-    const navigateToProductDetail = (product: ProductData) => {
-        const productParams: ProductParams = {
-            name: product.name,
-            imageUrl: product.imageUrl,
-            stock: product.stock,
-            orderCount: product.orders,
-            unitPrice: product.price,
-            price: product.price?.toString(),
-            orders: product.orders,
-            interaction: product.interaction,
-        };
-        navigation.navigate('DetailCommandesProduit', { product: productParams });
+    const navigateToProductDetail = (product: ProductParams) => {
+        navigation.navigate('DetailCommandesProduit', { product });
     }
 
     const navigateToAddProduct = () => {
@@ -113,10 +98,10 @@ const CommandesPage = () => {
                     <ProductCard
                         key={index}
                         name={product.name}
-                        imageUrl={product.imageUrl}
-                        stock={product.stock}
-                        orders={product.orders} 
-                        interaction={product.interaction}
+                        imageUrl={product.imageUrl ?? 'https://via.placeholder.com/600x400.png?text=Produit'}
+                        stock={product.stock ?? 0}
+                        orders={product.orders ?? 0} 
+                        interaction={product.interaction ?? 0}
                         onPress={() => navigateToProductDetail(product)}
                     />
                 ))}
@@ -129,10 +114,10 @@ const CommandesPage = () => {
                     <ProductCard
                         key={index}
                         name={product.name}
-                        imageUrl={product.imageUrl}
-                        stock={product.stock}
-                        orders={product.orders} 
-                        interaction={product.interaction}
+                        imageUrl={product.imageUrl ?? 'https://via.placeholder.com/600x400.png?text=Produit'}
+                        stock={product.stock ?? 0}
+                        orders={product.orders ?? 0} 
+                        interaction={product.interaction ?? 0}
                         onPress={() => navigateToProductDetail(product)}
                     />
                 ))}

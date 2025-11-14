@@ -21,6 +21,7 @@ import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { launchImageLibrary, ImageLibraryOptions, MediaType } from 'react-native-image-picker';
 import { RootStackParamList, ProductParams } from '../navigation/AppNavigator';
+import { useProducts } from '../context/ProductsContext';
 
 const { width } = Dimensions.get('window');
 
@@ -28,6 +29,7 @@ type AddProductNavigationProp = StackNavigationProp<RootStackParamList, 'AddProd
 
 const AddProductScreen = () => {
   const navigation = useNavigation<AddProductNavigationProp>();
+  const { addProduct } = useProducts();
 
   // États
   const [productName, setProductName] = useState('');
@@ -139,22 +141,44 @@ const AddProductScreen = () => {
   const removeImage = () => setImage(null);
 
   // Construire l'objet produit à partir des états
-  const handleSubmit = () => {
-    const productData: ProductParams = {
-      name: productName || 'Produit sans nom',
-      imageUrl: image || 'https://via.placeholder.com/600x400.png?text=Produit',
-      price: singlePrice,
-      stock: parseInt(stock) || 0,
-      description: description,
-      weight: origin,
-      quality: category,
-      details: [
-        `Grille 1: ${grid1Min}-${grid1Max} = ${grid1Price}fr`,
-        `Grille 2: ${grid2Min}-${grid2Max} = ${grid2Price}fr`,
-        `Grille 3: ${grid3Min}+ = ${grid3Price}fr`,
-      ],
-    };
-    navigation.navigate('DetailProductPublier', { product: productData });
+  const handleSubmit = async () => {
+    try {
+      // Validation basique
+      if (!productName.trim()) {
+        Alert.alert('Erreur', 'Veuillez entrer le nom du produit');
+        return;
+      }
+      
+      const productData: ProductParams = {
+        name: productName,
+        imageUrl: image || 'https://via.placeholder.com/600x400.png?text=Produit',
+        price: singlePrice,
+        stock: parseInt(stock) || 0,
+        description: description,
+        weight: origin,
+        quality: category,
+        details: [
+          `Grille 1: ${grid1Min}-${grid1Max} = ${grid1Price}fr`,
+          `Grille 2: ${grid2Min}-${grid2Max} = ${grid2Price}fr`,
+          `Grille 3: ${grid3Min}+ = ${grid3Price}fr`,
+        ],
+      };
+      
+      // Ajouter le produit au contexte et AsyncStorage
+      await addProduct(productData);
+      
+      Alert.alert('Succès', 'Produit ajouté avec succès!', [
+        {
+          text: 'OK',
+          onPress: () => {
+            navigation.navigate('DetailProductPublier', { product: productData });
+          },
+        },
+      ]);
+    } catch (error) {
+      Alert.alert('Erreur', 'Une erreur est survenue lors de l\'ajout du produit');
+      console.error('Erreur lors de l\'ajout du produit:', error);
+    }
   };
 
   return (

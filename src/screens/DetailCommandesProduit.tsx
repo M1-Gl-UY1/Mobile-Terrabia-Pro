@@ -39,7 +39,7 @@ const DetailCommandesProduit = ({
       : parseFloat((product?.price as unknown as string) ?? '0') || 0;
 
   const stock = typeof product?.stock === 'number' ? product!.stock : 0;
-  const orders = typeof product?.orders === 'number' ? product!.orders : product?.orderCount;
+  const orders = typeof product?.orders === 'number' ? product!.orders : 0;
   const interaction = typeof product?.interaction === 'number' ? product!.interaction : undefined;
 
   return (
@@ -120,7 +120,7 @@ const DetailCommandesProduit = ({
 
           {/* Boutons d'action */}
           <View style={styles.actionButtons}>
-            <TouchableOpacity style={styles.iconButton}>
+            <TouchableOpacity style={styles.iconButton} onPress={()=>navigation.navigate('AddProductScreen')}>
               <ListEndIcon size={24} color="#666" />
             </TouchableOpacity>
             <TouchableOpacity style={styles.iconButton}>
