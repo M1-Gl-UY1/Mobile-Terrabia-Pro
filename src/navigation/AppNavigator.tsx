@@ -23,6 +23,11 @@ import PrivacyPage from "../screens/PrivacyPage";
 import ResetPasswordPage from "../screens/ResetPasswordPage";
 import AboutPage from "../screens/AboutPage";
 import GuidePage from "../screens/GuidePage";
+import DetailCommandesProduit from "../screens/DetailCommandesProduit";
+import AddProductScreen from "../screens/AddProductScreen";
+import DetailProductPublier from "../screens/DetailProductPublier";
+
+
 
 
 
@@ -33,6 +38,7 @@ export interface ProductParams {
   name: string;
   imageUrl: string;
   price?: string;
+  unitPrice?: number;
   oldPrice?: string;
   stock?: number;
   orderCount?: number;
@@ -48,6 +54,7 @@ export interface ProductParams {
     rating: number;
   };
 }
+
 
 // Defini les types pour les routes
 export type RootStackParamList = {
@@ -72,6 +79,9 @@ export type RootStackParamList = {
  PrivacyPage : undefined;
  AboutPage : undefined;
  GuidePage : undefined;
+  DetailCommandesProduit: { product: ProductParams };
+  AddProductScreen: undefined;
+  DetailProductPublier : {product : ProductParams}
 
 };
 
@@ -105,6 +115,12 @@ const AppNavigator = ()=>{
                 <Stack.Screen name="PrivacyPage" component={PrivacyPage} />
                 <Stack.Screen name="AboutPage" component={AboutPage} />
                 <Stack.Screen name="GuidePage" component={GuidePage} />
+                <Stack.Screen name="DetailCommandesProduit" component={DetailCommandesProduit} />
+                <Stack.Screen name="AddProductScreen" component={AddProductScreen} />
+                <Stack.Screen name="DetailProductPublier" component={DetailProductPublier} />
+
+
+
 
 
 
