@@ -206,7 +206,7 @@ const SettingsPage = () => {
           <ScrollView
             contentContainerStyle={{
               paddingTop: 20,
-              paddingBottom: insets.bottom + 100,
+              paddingBottom: insets.bottom + 80,
             }}
             showsVerticalScrollIndicator={false}
           >
@@ -314,7 +314,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   profileButtonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '600' },
-   profileCard: { alignItems: 'center', paddingVertical: 20, marginBottom: 20, flex : 1 },
+   profileCard: { alignItems: 'center', paddingVertical: 20, marginBottom: 16, flex : 1 },
     avatar: { width: 100, height: 100, borderRadius: 50, borderWidth: 3, borderColor: '#F48C06', marginBottom: 10 },
     name: { fontSize: 18, fontWeight: 'bold', color: '#1F2937' },
     email: { fontSize: 14, color: '#9CA3AF' },
