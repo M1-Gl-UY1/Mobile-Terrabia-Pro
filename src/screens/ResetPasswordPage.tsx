@@ -8,8 +8,6 @@ import {
   TouchableOpacity,
   Alert,
   ScrollView,
-  Platform,
-  StatusBar,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
@@ -17,6 +15,7 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../navigation/AppNavigator';
 import { ArrowLeft, Lock } from 'lucide-react-native';
 import { useUser } from '../context/UserContext';
+import AppStatusBar from '../components/AppStatusBar';
 
 type ResetPasswordNavigationProp = StackNavigationProp<RootStackParamList, 'ResetPasswordPage'>;
 
@@ -45,10 +44,7 @@ const ResetPasswordPage = () => {
 
   return (
     <SafeAreaView style={[styles.container, isDarkMode && styles.containerDark]}>
-      <StatusBar
-        barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-        backgroundColor={isDarkMode ? '#111827' : '#FFFFFF'}
-      />
+      <AppStatusBar />
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
           <ArrowLeft size={24} color={isDarkMode ? '#E5E7EB' : '#1F2937'} />

@@ -1,10 +1,11 @@
 // src/screens/GuidePage.tsx
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, StatusBar } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { ArrowLeft, BookOpen, ChevronRight } from 'lucide-react-native';
 import { useUser } from '../context/UserContext';
+import AppStatusBar from '../components/AppStatusBar';
 
 const GuidePage = () => {
   const navigation = useNavigation();
@@ -19,7 +20,7 @@ const GuidePage = () => {
 
   return (
     <SafeAreaView style={[styles.container, isDarkMode && styles.containerDark]}>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
+      <AppStatusBar />
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
           <ArrowLeft size={24} color={isDarkMode ? '#E5E7EB' : '#1F2937'} />

@@ -135,7 +135,7 @@ const SignUpScreen = () => {
             <Text style={styles.label}>Email</Text>
             <TextInput
               style={styles.input}
-              placeholder="Namikaze@kom-b.com"
+              placeholder="Namikaze@terrabia.com"
               value={"kkmk@flk.com"}
               onChangeText={(value) => handleInputChange('email', value)}
               keyboardType="email-address"

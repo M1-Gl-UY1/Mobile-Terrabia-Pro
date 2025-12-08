@@ -7,8 +7,6 @@ import {
   Image,
   TouchableOpacity,
   ActivityIndicator,
-  StatusBar,
-  Platform
 } from 'react-native';
 
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -23,12 +21,14 @@ import IndicatorCard from '../components/IndicatorCard';
 import SalesChart from '../components/SalesChart';
 import ProductPieChart from '../components/ProductPieChart';
 import { useMessages } from '../context/MessagesContext';
+import AppStatusBar from '../components/AppStatusBar';
+import { useTabNavigation } from '../hooks/useTabNavigation';
 
 type StatisticsPageNavigationProp = StackNavigationProp<RootStackParamList, 'StatisticsPage'>;
 
 const StatisticsPage = () => {
   const navigation = useNavigation<StatisticsPageNavigationProp>();
-  const [currentRoute, setCurrentRoute] = React.useState('Statistiques');
+  const { currentRoute, handleTabPress } = useTabNavigation('Statistiques');
   const insets = useSafeAreaInsets();
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -43,25 +43,10 @@ const StatisticsPage = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  const handleTabPress = (routeName: string) => {
-    switch(routeName) {
-      case 'Accueil':
-        navigation.navigate('HomePage');
-        break;
-      case 'Produits':
-        navigation.navigate('CommandesPage');
-        break;
-      case 'Parametres':
-        navigation.navigate('SettingsPage');
-        break;
-      default:
-        setCurrentRoute(routeName);
-    }
-  };
-
   if (!data) {
     return (
       <SafeAreaView style={styles.mainContainer}>
+        <AppStatusBar />
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color="#F48C06" />
           <Text style={styles.loading}>Chargement...</Text>
@@ -75,6 +60,7 @@ const StatisticsPage = () => {
 const messagesCount = messages.filter(m => !m.read).length;
   return (
     <SafeAreaView style={styles.mainContainer}>
+      <AppStatusBar />
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={[

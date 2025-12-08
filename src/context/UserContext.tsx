@@ -29,7 +29,7 @@ const UserContext = createContext<UserContextType | undefined>(undefined);
 const initialProfile: UserProfile = {
   firstName: "Jordan",
   lastName: "DuPont",
-  email: "jordan@kom-b-pro.com",
+  email: "jordan@terrabia-pro.com",
   phone: "209302398",
   avatarUrl: "https://preview.redd.it/on-a-scale-from-1-to-10-how-cute-is-kid-goku-v0-jjoxgpfxabqe1.jpg?width=640&crop=smart&auto=webp&s=1f5f6dea7fd3517bb7469cfd28fd27f58f924ac5"
 };

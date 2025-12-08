@@ -6,15 +6,16 @@ import {
   StyleSheet,
   ScrollView,
   TouchableOpacity,
-  Platform,
   StatusBar,
+  Platform,
 } from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import { ArrowLeft, ChevronFirst, CircleAlertIcon, Eye, ListEndIcon, Plus, Share2Icon, SquarePen } from 'lucide-react-native';
 import { RouteProp } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../navigation/AppNavigator';
-import BGPanner from "../assets/images/Group.svg"
+import BGPanner from "../assets/images/Group.svg";
+import AppStatusBar from '../components/AppStatusBar';
 
 type DetailRouteProp = RouteProp<RootStackParamList, 'DetailCommandesProduit'>;
 type DetailNavigationProp = StackNavigationProp<RootStackParamList, 'DetailCommandesProduit'>;
@@ -52,7 +53,7 @@ const DetailCommandesProduit = ({
           style={StyleSheet.absoluteFill}
         />
       </View>
-      <StatusBar barStyle="dark-content" backgroundColor="#fff" />
+      <AppStatusBar backgroundColor="#fff" />
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* Header */}
         <View style={styles.header}>

@@ -1,21 +1,22 @@
-import { 
+import {
     View,
     Text,
     StyleSheet,
     TouchableOpacity,
-    StatusBar,
     ScrollView,
 } from 'react-native'
-import React, { useState } from 'react'
+import React from 'react'
 import { StackNavigationProp } from '@react-navigation/stack'
 import { useFocusEffect } from '@react-navigation/native'
-import { RootStackParamList, ProductParams } from '../navigation/AppNavigator' 
+import { RootStackParamList, ProductParams } from '../navigation/AppNavigator'
 import { useNavigation } from '@react-navigation/native'
-import { ArrowLeft, ChevronLeft, Plus } from 'lucide-react-native'  
-import ProductCard from '../components/ProductCard' 
+import { ArrowLeft, Plus } from 'lucide-react-native'
+import ProductCard from '../components/ProductCard'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import TabBar from '../components/TabBar'
 import { useProducts } from '../context/ProductsContext'
+import AppStatusBar from '../components/AppStatusBar'
+import { useTabNavigation } from '../hooks/useTabNavigation'
 
 type CommandesPageNavigationProp = StackNavigationProp<RootStackParamList, 'CommandesPage'>
 
@@ -24,7 +25,7 @@ const CRITICAL_STOCK_THRESHOLD = 10;
 const CommandesPage = () => {
     const navigation = useNavigation<CommandesPageNavigationProp>()
     const { products } = useProducts()
-    const [currentRoute, setCurrentRoute] = useState('Produits')
+    const { currentRoute, handleTabPress } = useTabNavigation('Produits')
 
     // Mettre à jour quand on revient sur l'écran
     useFocusEffect(
@@ -36,23 +37,7 @@ const CommandesPage = () => {
 
     const criticalStock = products.filter(p => (p.stock ?? 0) <= CRITICAL_STOCK_THRESHOLD);
     const regularStock = products.filter(p => (p.stock ?? 0) > CRITICAL_STOCK_THRESHOLD);
-    const PRODUCT_COUNT = products.length; 
-
-    const handleTabPress = (routeName: string) => {
-        switch(routeName) {
-            case 'Accueil':
-                navigation.navigate('HomePage'); 
-                break;
-            case 'Statistiques':
-                navigation.navigate('StatisticsPage'); 
-                break;
-            case 'Parametres':
-                navigation.navigate('SettingsPage');
-                break;
-            default:
-                setCurrentRoute(routeName);
-        }
-    }
+    const PRODUCT_COUNT = products.length;
 
     const navigateToProductDetail = (product: ProductParams) => {
         navigation.navigate('DetailCommandesProduit', { product });
@@ -64,7 +49,7 @@ const CommandesPage = () => {
 
     return (
         <SafeAreaView style={styles.mainContainer}>
-            <StatusBar barStyle="dark-content" backgroundColor="#ffffff" />
+            <AppStatusBar backgroundColor="#ffffff" />
 
             {/* Header */}
             <View style={styles.header}>

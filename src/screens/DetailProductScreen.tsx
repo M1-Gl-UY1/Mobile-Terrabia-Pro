@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, Image, TouchableOpacity, ScrollView, Alert, StatusBar } from 'react-native';
+import { View, Text, StyleSheet, Image, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ArrowLeft, MoreVertical, Star, Heart, Share2, ShoppingCart } from 'lucide-react-native';
@@ -8,6 +8,7 @@ import { ArrowLeft, MoreVertical, Star, Heart, Share2, ShoppingCart } from 'luci
 import type { StackNavigationProp } from '@react-navigation/stack';
 import type { RootStackParamList, ProductParams } from '../navigation/AppNavigator';
 import type { RouteProp } from '@react-navigation/native';
+import AppStatusBar from '../components/AppStatusBar';
 
 // Données par défaut pour les produits sans toutes les informations
 const DEFAULT_PRODUCT: ProductParams = {
@@ -97,13 +98,9 @@ const DetailProductScreen = () => {
    
 
     return (
-        
+
         <SafeAreaView style={styles.container}>
-            <StatusBar 
-            barStyle="dark-content" 
-            backgroundColor="#FFA500" 
-            translucent={false} // Optionnel : évite un décalage sur Android
-        />
+            <AppStatusBar backgroundColor="#FFA500" />
             {/* Header avec navigation centré */}
             <View style={styles.header}>
                 <TouchableOpacity onPress={() => navigation.goBack()} style={styles.headerButton}>

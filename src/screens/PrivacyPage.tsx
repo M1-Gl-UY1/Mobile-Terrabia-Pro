@@ -1,10 +1,11 @@
 // src/screens/PrivacyPage.tsx
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, StatusBar, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { ArrowLeft, Shield } from 'lucide-react-native';
 import { useUser } from '../context/UserContext';
+import AppStatusBar from '../components/AppStatusBar';
 
 const PrivacyPage = () => {
   const navigation = useNavigation();
@@ -12,7 +13,7 @@ const PrivacyPage = () => {
 
   return (
     <SafeAreaView style={[styles.container, isDarkMode && styles.containerDark]}>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
+      <AppStatusBar />
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
           <ArrowLeft size={24} color={isDarkMode ? '#E5E7EB' : '#1F2937'} />
@@ -26,7 +27,7 @@ const PrivacyPage = () => {
         </View>
 
         <Text style={[styles.section, isDarkMode && styles.sectionDark]}>
-          KOM-B s'engage à protéger votre vie privée. Nous collectons uniquement les données nécessaires pour améliorer votre expérience.
+          Terrabia s'engage à protéger votre vie privée. Nous collectons uniquement les données nécessaires pour améliorer votre expérience.
         </Text>
 
         <Text style={[styles.subtitle, isDarkMode && styles.subtitleDark]}>Données collectées :</Text>
@@ -44,7 +45,7 @@ const PrivacyPage = () => {
         </Text>
 
         <Text style={[styles.text, isDarkMode && styles.textDark]}>
-          Nous ne vendons jamais vos données. Contact : privacy@kom-b.cm
+          Nous ne vendons jamais vos données. Contact : privacy@terrabia.cm
         </Text>
       </ScrollView>
     </SafeAreaView>

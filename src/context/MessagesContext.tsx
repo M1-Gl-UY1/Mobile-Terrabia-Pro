@@ -29,14 +29,14 @@ export const MessagesProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       {
         id: '1',
         title: 'Validation Produit',
-        body: 'Votre produit (cagnot de tomates) a été validé avec succès et est maintenant visible par les acheteurs sur Kom-B! Préparez-vous à recevoir vos premières commandes !',
+        body: 'Votre produit (cagnot de tomates) a été validé avec succès et est maintenant visible par les acheteurs sur Terrabia! Préparez-vous à recevoir vos premières commandes !',
         read: false,
         timeAgo: '2 min',
       },
       {
         id: '2',
         title: 'Validation Produit',
-        body: 'Votre produit (cagnot de tomates) a été validé avec succès et est maintenant visible par les acheteurs sur Kom-B! Préparez-vous à recevoir vos premières commandes !',
+        body: 'Votre produit (cagnot de tomates) a été validé avec succès et est maintenant visible par les acheteurs sur Terrabia! Préparez-vous à recevoir vos premières commandes !',
         read: true,
         timeAgo: '1h',
       },

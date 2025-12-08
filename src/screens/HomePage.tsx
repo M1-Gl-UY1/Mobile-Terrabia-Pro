@@ -8,17 +8,17 @@ import {
     TouchableOpacity,
     Pressable,
     ActivityIndicator,
-    StatusBar,
-    Platform
 } from 'react-native';
 
 import { useNavigation } from '@react-navigation/native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { RootStackParamList, ProductParams } from '../navigation/AppNavigator'; 
-import TabBar from '../components/TabBar'; 
-import { Search, Bell } from 'lucide-react-native';  
+import { RootStackParamList, ProductParams } from '../navigation/AppNavigator';
+import TabBar from '../components/TabBar';
+import { Search, Bell } from 'lucide-react-native';
 import { useMessages } from '../context/MessagesContext';
+import AppStatusBar from '../components/AppStatusBar';
+import { useTabNavigation } from '../hooks/useTabNavigation';
 
 interface MockProduct extends ProductParams {
     id: number;
@@ -92,9 +92,9 @@ type HomeNavigationProp = StackNavigationProp<RootStackParamList, 'HomePage'>;
 const HomeScreen = () => {
     const navigation = useNavigation<HomeNavigationProp>();
     const insets = useSafeAreaInsets();
-    
-    const [loading, setLoading] = useState(true); 
-    const [currentRoute, setCurrentRoute] = useState('Accueil');
+
+    const [loading, setLoading] = useState(true);
+    const { currentRoute, handleTabPress } = useTabNavigation('Accueil');
     const { messages } = useMessages(); // Récupère les messages
 
     useEffect(() => {
@@ -103,22 +103,6 @@ const HomeScreen = () => {
         }, 1500);
         return () => clearTimeout(timer);
     }, []);
-
-    const handleTabPress = (routeName: string) => {
-        switch(routeName) {
-            case 'Produits':
-                navigation.navigate('CommandesPage');
-                break;
-            case 'Statistiques':
-                navigation.navigate('StatisticsPage');
-                break;
-            case 'Parametres':
-                navigation.navigate('SettingsPage');
-                break;
-            default:
-                setCurrentRoute('Accueil');
-        }
-    };
 
     const navigateToSearch = () => {
         navigation.navigate('Search');
@@ -136,13 +120,6 @@ const HomeScreen = () => {
         navigation.navigate('DetailProduct', { product: productParams });
     }
     
-    useEffect(() => {
-        StatusBar.setBarStyle('dark-content');
-        if (Platform.OS === 'android') {
-            StatusBar.setBackgroundColor('#FFA500');
-        }
-    }, []);
-
     const MOCK_HERO_IMAGE_URL = "https://via.placeholder.com/150x150/FF8C00/FFFFFF?text=Fruits";
 
     // Compte les messages non lus
@@ -150,11 +127,7 @@ const HomeScreen = () => {
 
     return (
         <SafeAreaView style={styles.container}>
-            <StatusBar 
-                barStyle="dark-content" 
-                backgroundColor="#FFA500" 
-                translucent={false}
-            />
+            <AppStatusBar backgroundColor="#FFA500" />
             <ScrollView
                 showsVerticalScrollIndicator={false}
                 contentContainerStyle={[

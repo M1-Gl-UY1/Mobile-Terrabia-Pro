@@ -1,10 +1,11 @@
 // src/screens/AboutPage.tsx
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Linking, StatusBar } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Linking } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { ArrowLeft, Info, Mail, Phone, MapPin } from 'lucide-react-native';
 import { useUser } from '../context/UserContext';
+import AppStatusBar from '../components/AppStatusBar';
 
 const AboutPage = () => {
   const navigation = useNavigation();
@@ -12,12 +13,12 @@ const AboutPage = () => {
 
   return (
     <SafeAreaView style={[styles.container, isDarkMode && styles.containerDark]}>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
+      <AppStatusBar />
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
           <ArrowLeft size={24} color={isDarkMode ? '#E5E7EB' : '#1F2937'} />
         </TouchableOpacity>
-        <Text style={[styles.title, isDarkMode && styles.titleDark]}>À Propos De KOM-B</Text>
+        <Text style={[styles.title, isDarkMode && styles.titleDark]}>À Propos De Terrabia</Text>
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
@@ -26,15 +27,15 @@ const AboutPage = () => {
         </View>
 
         <Text style={[styles.desc, isDarkMode && styles.descDark]}>
-          KOM-B est la première plateforme de livraison de produits frais du Cameroun. Nous connectons les agriculteurs locaux directement aux consommateurs.
+          Terrabia est la première plateforme de livraison de produits frais du Cameroun. Nous connectons les agriculteurs locaux directement aux consommateurs.
         </Text>
 
         <Text style={[styles.version, isDarkMode && styles.versionDark]}>Version 1.0.0</Text>
 
         <View style={styles.contact}>
-          <TouchableOpacity style={styles.contactRow} onPress={() => Linking.openURL('mailto:support@kom-b.cm')}>
+          <TouchableOpacity style={styles.contactRow} onPress={() => Linking.openURL('mailto:support@terrabia.cm')}>
             <Mail size={20} color="#F48C06" />
-            <Text style={[styles.contactText, isDarkMode && styles.contactTextDark]}>support@kom-b.cm</Text>
+            <Text style={[styles.contactText, isDarkMode && styles.contactTextDark]}>support@terrabia.cm</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.contactRow} onPress={() => Linking.openURL('tel:+237690000000')}>

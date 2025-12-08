@@ -8,8 +8,6 @@ import {
   ActivityIndicator,
   TouchableOpacity,
   Switch,
-  Platform,
-  StatusBar,
   Alert,
   Image
 } from 'react-native';
@@ -24,6 +22,8 @@ import {
 
 import { useUser } from '../context/UserContext';
 import TabBar from '../components/TabBar';
+import AppStatusBar from '../components/AppStatusBar';
+import { useTabNavigation } from '../hooks/useTabNavigation';
 
 type SettingsPageNavigationProp = StackNavigationProp<RootStackParamList, 'SettingsPage'>;
 
@@ -126,7 +126,7 @@ const s = StyleSheet.create({
 });
 
 const SettingsPage = () => {
-  const [currentRoute, setCurrentRoute] = useState('Parametres');
+  const { currentRoute, handleTabPress } = useTabNavigation('Parametres');
   const navigation = useNavigation<SettingsPageNavigationProp>();
   const insets = useSafeAreaInsets();
   const { profile, isDarkMode, toggleDarkMode, logout } = useUser();
@@ -137,29 +137,6 @@ const SettingsPage = () => {
     const timer = setTimeout(() => setLoading(false), 800);
     return () => clearTimeout(timer);
   }, []);
-
-  useEffect(() => {
-    StatusBar.setBarStyle(isDarkMode ? 'light-content' : 'dark-content');
-    if (Platform.OS === 'android') {
-      StatusBar.setBackgroundColor(isDarkMode ? '#111827' : '#FFFFFF');
-    }
-  }, [isDarkMode]);
-
-  const handleTabPress = (routeName: string) => {
-    switch (routeName) {
-      case 'Accueil':
-        navigation.navigate('HomePage');
-        break;
-      case 'Statistiques':
-        navigation.navigate('StatisticsPage');
-        break;
-      case 'Parametres':
-        navigation.navigate('SettingsPage');
-        break;
-      default:
-        setCurrentRoute(routeName);
-    }
-  };
 
   const handleDeleteAccount = () => {
     Alert.alert(
@@ -191,11 +168,7 @@ const SettingsPage = () => {
 
   return (
     <SafeAreaView style={[styles.container, isDarkMode && styles.containerDark]}>
-      <StatusBar
-        barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-        backgroundColor={isDarkMode ? '#111827' : '#FFFFFF'}
-        translucent={false}
-      />
+      <AppStatusBar />
 
       {loading ? (
         <View style={styles.loading}>
@@ -249,7 +222,7 @@ const SettingsPage = () => {
               />
               <SettingsRow
                 icon={<Info size={22} color="#F48C06" />}
-                label="À Propos De KOM-B"
+                label="À Propos De Terrabia"
                 onPress={() => navigation.navigate('AboutPage')}
                 isDarkMode={isDarkMode}
               />
